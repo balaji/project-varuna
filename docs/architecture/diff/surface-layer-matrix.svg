@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 882" width="1376" height="882" style="font-family: 'Segoe UI', Inter, -apple-system, Arial, sans-serif; background: #F8FAFC;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1458 882" width="1458" height="882" style="font-family: 'Segoe UI', Inter, -apple-system, Arial, sans-serif; background: #F8FAFC;">
   <defs>
     <filter id="dsmShadow" x="-4%" y="-4%" width="108%" height="110%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
     </filter>
   </defs>
-  <rect x="0" y="0" width="1376" height="882" fill="#F8FAFC"/>
-  <rect x="0" y="0" width="1376" height="88" fill="#0F172A"/>
+  <rect x="0" y="0" width="1458" height="882" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1458" height="88" fill="#0F172A"/>
   <text x="28" y="34" fill="#F8FAFC" font-size="20" font-weight="700">Surface &amp; Layer Dependency Matrix — project-varuna</text>
-  <text x="28" y="58" fill="#94A3B8" font-size="13">Changeset: HEAD -&gt; WORKING TREE · Fixed Structural Containers &amp; Statistical Precedent DSM</text>
-  <text x="28" y="77" fill="#CBD5E1" font-size="12">Fitness Gate: PASS  |  Score: 100/100  |  Layers: 7  |  Precedent Outliers: 0  |  Changed: 19 (+1 mechanical hidden)</text>
-  <rect x="1130" y="18" width="218" height="52" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-  <text x="1239" y="39" text-anchor="middle" fill="#059669" font-size="13.5" font-weight="800">ALIGNED (100/100)</text>
-  <text x="1239" y="58" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Gate: PASS</text>
-  <rect x="0" y="88" width="1376" height="36" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="28" y="58" fill="#94A3B8" font-size="13">Changeset: a95984278d -&gt; HEAD · Fixed Structural Containers &amp; Statistical Precedent DSM</text>
+  <text x="28" y="77" fill="#CBD5E1" font-size="12">Fitness Gate: PASS  |  Score: 95/100  |  Layers: 8  |  Precedent Outliers: 0  |  Changed: 68 (+1 mechanical hidden)</text>
+  <rect x="1212" y="18" width="218" height="52" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="1321" y="39" text-anchor="middle" fill="#059669" font-size="13.5" font-weight="800">ALIGNED (95/100)</text>
+  <text x="1321" y="58" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Gate: PASS</text>
+  <rect x="0" y="88" width="1458" height="36" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
   <rect x="28" y="99" width="14" height="14" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
   <text x="49" y="111" fill="#334155" font-size="12" font-weight="600">LAYER Diagonal</text>
   <rect x="185" y="99" width="14" height="14" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
@@ -23,12 +23,12 @@
   <text x="542" y="111" fill="#334155" font-size="12" font-weight="600">0-Precedent Shortcut</text>
   <rect x="723" y="99" width="14" height="14" rx="3" fill="#DC2626" stroke="#7F1D1D" stroke-width="2"/>
   <text x="744" y="111" fill="#334155" font-size="12" font-weight="600">! UPWARD Layer Inversion</text>
-  <rect x="28.0" y="150.0" width="804.0" height="704.0" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#dsmShadow)"/>
+  <rect x="28.0" y="150.0" width="886.0" height="704.0" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#dsmShadow)"/>
   <text x="48.0" y="176.0" fill="#0F172A" font-size="14.5" font-weight="700">Ordered Layer Dependency Structure Matrix (DSM)</text>
   <text x="48.0" y="195.0" fill="#64748B" font-size="11.5">Rows = Source · Cols = Target · Upper = Valid Downward · Lower = ! Upward</text>
-  <rect x="856.0" y="150.0" width="492.0" height="704.0" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#dsmShadow)"/>
-  <text x="874.0" y="176.0" fill="#0F172A" font-size="14.5" font-weight="700">Fitness Gate, Precedent &amp; Public Surface Deltas</text>
-  <text x="874.0" y="195.0" fill="#64748B" font-size="11.5">Zero-config baseline outliers, contracts &amp; external side effects</text>
+  <rect x="938.0" y="150.0" width="492.0" height="704.0" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" filter="url(#dsmShadow)"/>
+  <text x="956.0" y="176.0" fill="#0F172A" font-size="14.5" font-weight="700">Fitness Gate, Precedent &amp; Public Surface Deltas</text>
+  <text x="956.0" y="195.0" fill="#64748B" font-size="11.5">Zero-config baseline outliers, contracts &amp; external side effects</text>
   <rect x="48.0" y="214.0" width="186.0" height="46.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="141.0" y="241.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">SOURCE \ TARGET</text>
   <g class="v-node" data-entity-id="comp_varuna" data-entity-kind="component" style="cursor:pointer;">
@@ -36,116 +36,135 @@
     <text x="281.0" y="232.0" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">L1</text>
     <text x="281.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">varuna</text>
   </g>
-  <g class="v-node" data-entity-id="comp_diff" data-entity-kind="component" style="cursor:pointer;">
+  <g class="v-node" data-entity-id="comp_app" data-entity-kind="component" style="cursor:pointer;">
     <rect x="324.0" y="214.0" width="78.0" height="46.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
     <text x="363.0" y="232.0" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">L2</text>
-    <text x="363.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">diff</text>
+    <text x="363.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">app</text>
   </g>
-  <g class="v-node" data-entity-id="comp_emitters" data-entity-kind="component" style="cursor:pointer;">
+  <g class="v-node" data-entity-id="comp_diff" data-entity-kind="component" style="cursor:pointer;">
     <rect x="406.0" y="214.0" width="78.0" height="46.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
     <text x="445.0" y="232.0" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">L3</text>
-    <text x="445.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">emitters</text>
+    <text x="445.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">diff</text>
   </g>
-  <g class="v-node" data-entity-id="comp_graph" data-entity-kind="component" style="cursor:pointer;">
+  <g class="v-node" data-entity-id="comp_emitters" data-entity-kind="component" style="cursor:pointer;">
     <rect x="488.0" y="214.0" width="78.0" height="46.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
     <text x="527.0" y="232.0" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">L4</text>
-    <text x="527.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">graph</text>
+    <text x="527.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">emitters</text>
   </g>
-  <g class="v-node" data-entity-id="comp_extractors" data-entity-kind="component" style="cursor:pointer;">
+  <g class="v-node" data-entity-id="comp_graph" data-entity-kind="component" style="cursor:pointer;">
     <rect x="570.0" y="214.0" width="78.0" height="46.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
     <text x="609.0" y="232.0" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">L5</text>
-    <text x="609.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">extracto…</text>
+    <text x="609.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">graph</text>
   </g>
-  <g class="v-node" data-entity-id="comp_enrichment" data-entity-kind="component" style="cursor:pointer;">
+  <g class="v-node" data-entity-id="comp_extractors" data-entity-kind="component" style="cursor:pointer;">
     <rect x="652.0" y="214.0" width="78.0" height="46.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
     <text x="691.0" y="232.0" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">L6</text>
-    <text x="691.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">enrichme…</text>
+    <text x="691.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">extracto…</text>
   </g>
-  <g class="v-node" data-entity-id="comp_models" data-entity-kind="component" style="cursor:pointer;">
+  <g class="v-node" data-entity-id="comp_enrichment" data-entity-kind="component" style="cursor:pointer;">
     <rect x="734.0" y="214.0" width="78.0" height="46.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
     <text x="773.0" y="232.0" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">L7</text>
-    <text x="773.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">models</text>
+    <text x="773.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">enrichme…</text>
+  </g>
+  <g class="v-node" data-entity-id="comp_models" data-entity-kind="component" style="cursor:pointer;">
+    <rect x="816.0" y="214.0" width="78.0" height="46.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="855.0" y="232.0" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="800">L8</text>
+    <text x="855.0" y="249.0" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">models</text>
   </g>
   <g class="v-node" data-entity-id="comp_varuna" data-entity-kind="component" style="cursor:pointer;">
     <rect x="48.0" y="266.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
     <text x="60.0" y="287.0" fill="#0F172A" font-size="12" font-weight="700">L1 · varuna</text>
     <text x="60.0" y="305.0" fill="#64748B" font-size="10.5">Entrypoint · 1 mod</text>
   </g>
-  <g class="v-node" data-entity-id="comp_diff" data-entity-kind="component" style="cursor:pointer;">
+  <g class="v-node" data-entity-id="comp_app" data-entity-kind="component" style="cursor:pointer;">
     <rect x="48.0" y="322.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
-    <text x="60.0" y="343.0" fill="#0F172A" font-size="12" font-weight="700">L2 · diff</text>
-    <text x="60.0" y="361.0" fill="#64748B" font-size="10.5">Container · 6 mod</text>
+    <text x="60.0" y="343.0" fill="#0F172A" font-size="12" font-weight="700">L2 · app</text>
+    <text x="60.0" y="361.0" fill="#64748B" font-size="10.5">Container · 4 mod</text>
+  </g>
+  <g class="v-node" data-entity-id="comp_diff" data-entity-kind="component" style="cursor:pointer;">
+    <rect x="48.0" y="378.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="60.0" y="399.0" fill="#0F172A" font-size="12" font-weight="700">L3 · diff</text>
+    <text x="60.0" y="417.0" fill="#64748B" font-size="10.5">Container · 28 mod</text>
   </g>
   <g class="v-node" data-entity-id="comp_emitters" data-entity-kind="component" style="cursor:pointer;">
-    <rect x="48.0" y="378.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
-    <text x="60.0" y="399.0" fill="#0F172A" font-size="12" font-weight="700">L3 · emitters</text>
-    <text x="60.0" y="417.0" fill="#64748B" font-size="10.5">Container · 8 mod</text>
+    <rect x="48.0" y="434.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="60.0" y="455.0" fill="#0F172A" font-size="12" font-weight="700">L4 · emitters</text>
+    <text x="60.0" y="473.0" fill="#64748B" font-size="10.5">Container · 28 mod</text>
   </g>
   <g class="v-node" data-entity-id="comp_graph" data-entity-kind="component" style="cursor:pointer;">
-    <rect x="48.0" y="434.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
-    <text x="60.0" y="455.0" fill="#0F172A" font-size="12" font-weight="700">L4 · graph</text>
-    <text x="60.0" y="473.0" fill="#64748B" font-size="10.5">Container · 4 mod</text>
+    <rect x="48.0" y="490.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="60.0" y="511.0" fill="#0F172A" font-size="12" font-weight="700">L5 · graph</text>
+    <text x="60.0" y="529.0" fill="#64748B" font-size="10.5">Container · 5 mod</text>
   </g>
   <g class="v-node" data-entity-id="comp_extractors" data-entity-kind="component" style="cursor:pointer;">
-    <rect x="48.0" y="490.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
-    <text x="60.0" y="511.0" fill="#0F172A" font-size="12" font-weight="700">L5 · extractors</text>
-    <text x="60.0" y="529.0" fill="#64748B" font-size="10.5">Container · 7 mod</text>
+    <rect x="48.0" y="546.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="60.0" y="567.0" fill="#0F172A" font-size="12" font-weight="700">L6 · extractors</text>
+    <text x="60.0" y="585.0" fill="#64748B" font-size="10.5">Container · 8 mod</text>
   </g>
   <g class="v-node" data-entity-id="comp_enrichment" data-entity-kind="component" style="cursor:pointer;">
-    <rect x="48.0" y="546.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
-    <text x="60.0" y="567.0" fill="#0F172A" font-size="12" font-weight="700">L6 · enrichment</text>
-    <text x="60.0" y="585.0" fill="#64748B" font-size="10.5">Container · 2 mod</text>
+    <rect x="48.0" y="602.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="60.0" y="623.0" fill="#0F172A" font-size="12" font-weight="700">L7 · enrichment</text>
+    <text x="60.0" y="641.0" fill="#64748B" font-size="10.5">Container · 2 mod</text>
   </g>
   <g class="v-node" data-entity-id="comp_models" data-entity-kind="component" style="cursor:pointer;">
-    <rect x="48.0" y="602.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
-    <text x="60.0" y="623.0" fill="#0F172A" font-size="12" font-weight="700">L7 · models</text>
-    <text x="60.0" y="641.0" fill="#64748B" font-size="10.5">Foundational Sink · 2 mod</text>
+    <rect x="48.0" y="658.0" width="186.0" height="52.0" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="60.0" y="679.0" fill="#0F172A" font-size="12" font-weight="700">L8 · models</text>
+    <text x="60.0" y="697.0" fill="#64748B" font-size="10.5">Foundational Sink · 2 mod</text>
   </g>
   <rect x="242.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="281.0" y="286.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="800">LAYER</text>
   <text x="281.0" y="304.0" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">L1</text>
   <rect x="324.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
-  <text x="363.0" y="285.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=17.7</text>
+  <text x="363.0" y="285.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=10.8</text>
   <rect x="337.8" y="293.0" width="50.4" height="17" rx="4" fill="#D97706"/>
   <text x="363.0" y="305.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
-  <rect x="406.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
-  <text x="445.0" y="285.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=33.5</text>
-  <rect x="416.6" y="293.0" width="56.8" height="17" rx="4" fill="#059669"/>
-  <text x="445.0" y="305.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+30.6 Δ</text>
-  <rect x="488.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="527.0" y="286.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800">w=4.6</text>
-  <text x="527.0" y="304.0" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">Downward</text>
-  <rect x="570.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
-  <text x="609.0" y="296.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
-  <rect x="652.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
-  <text x="691.0" y="285.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=8.4</text>
-  <rect x="665.8" y="293.0" width="50.4" height="17" rx="4" fill="#059669"/>
-  <text x="691.0" y="305.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+4.8 Δ</text>
-  <rect x="734.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
-  <text x="773.0" y="285.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=9.1</text>
-  <rect x="747.8" y="293.0" width="50.4" height="17" rx="4" fill="#059669"/>
-  <text x="773.0" y="305.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+5.5 Δ</text>
+  <rect x="406.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="445.0" y="285.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=7.0</text>
+  <rect x="419.8" y="293.0" width="50.4" height="17" rx="4" fill="#D97706"/>
+  <text x="445.0" y="305.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
+  <rect x="488.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+  <text x="527.0" y="285.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=13.1</text>
+  <rect x="498.6" y="293.0" width="56.8" height="17" rx="4" fill="#059669"/>
+  <text x="527.0" y="305.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+10.2 Δ</text>
+  <rect x="570.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="609.0" y="286.0" text-anchor="middle" fill="#DC2626" font-size="11.5" font-weight="800">-4.6</text>
+  <text x="609.0" y="304.0" text-anchor="middle" fill="#B91C1C" font-size="10" font-weight="700">REMOVED</text>
+  <rect x="652.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
+  <text x="691.0" y="296.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
+  <rect x="734.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="773.0" y="286.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800">w=3.6</text>
+  <text x="773.0" y="304.0" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">Downward</text>
+  <rect x="816.0" y="266.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+  <text x="855.0" y="285.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=3.9</text>
+  <rect x="829.8" y="293.0" width="50.4" height="17" rx="4" fill="#059669"/>
+  <text x="855.0" y="305.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+0.3 Δ</text>
   <rect x="242.0" y="322.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
   <text x="281.0" y="352.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
   <rect x="324.0" y="322.0" width="78.0" height="52.0" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="363.0" y="342.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="800">LAYER</text>
   <text x="363.0" y="360.0" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">L2</text>
-  <rect x="406.0" y="322.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
-  <text x="445.0" y="352.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
+  <rect x="406.0" y="322.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="445.0" y="341.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=10.7</text>
+  <rect x="419.8" y="349.0" width="50.4" height="17" rx="4" fill="#D97706"/>
+  <text x="445.0" y="361.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
   <rect x="488.0" y="322.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
-  <text x="527.0" y="341.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=4.6</text>
+  <text x="527.0" y="341.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=11.6</text>
   <rect x="501.8" y="349.0" width="50.4" height="17" rx="4" fill="#D97706"/>
   <text x="527.0" y="361.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
   <rect x="570.0" y="322.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
-  <text x="609.0" y="341.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=1.4</text>
+  <text x="609.0" y="341.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=4.6</text>
   <rect x="583.8" y="349.0" width="50.4" height="17" rx="4" fill="#D97706"/>
   <text x="609.0" y="361.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
   <rect x="652.0" y="322.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
   <text x="691.0" y="352.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
   <rect x="734.0" y="322.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
-  <text x="773.0" y="341.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=112.8</text>
+  <text x="773.0" y="341.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=9.5</text>
   <rect x="747.8" y="349.0" width="50.4" height="17" rx="4" fill="#D97706"/>
   <text x="773.0" y="361.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
+  <rect x="816.0" y="322.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="855.0" y="341.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=17.6</text>
+  <rect x="829.8" y="349.0" width="50.4" height="17" rx="4" fill="#D97706"/>
+  <text x="855.0" y="361.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
   <rect x="242.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
   <text x="281.0" y="408.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
   <rect x="324.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
@@ -155,14 +174,20 @@
   <text x="445.0" y="416.0" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">L3</text>
   <rect x="488.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
   <text x="527.0" y="408.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
-  <rect x="570.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
-  <text x="609.0" y="408.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
-  <rect x="652.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
-  <text x="691.0" y="408.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
-  <rect x="734.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
-  <text x="773.0" y="397.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=35.5</text>
-  <rect x="744.6" y="405.0" width="56.8" height="17" rx="4" fill="#059669"/>
-  <text x="773.0" y="417.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+25.3 Δ</text>
+  <rect x="570.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="609.0" y="397.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=4.6</text>
+  <rect x="583.8" y="405.0" width="50.4" height="17" rx="4" fill="#D97706"/>
+  <text x="609.0" y="417.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
+  <rect x="652.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="691.0" y="397.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=1.4</text>
+  <rect x="665.8" y="405.0" width="50.4" height="17" rx="4" fill="#D97706"/>
+  <text x="691.0" y="417.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
+  <rect x="734.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
+  <text x="773.0" y="408.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
+  <rect x="816.0" y="378.0" width="78.0" height="52.0" rx="6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="855.0" y="397.0" text-anchor="middle" fill="#92400E" font-size="11.5" font-weight="800">w=229.5</text>
+  <rect x="829.8" y="405.0" width="50.4" height="17" rx="4" fill="#D97706"/>
+  <text x="855.0" y="417.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">0-PREC</text>
   <rect x="242.0" y="434.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
   <text x="281.0" y="464.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
   <rect x="324.0" y="434.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
@@ -172,14 +197,16 @@
   <rect x="488.0" y="434.0" width="78.0" height="52.0" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="527.0" y="454.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="800">LAYER</text>
   <text x="527.0" y="472.0" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">L4</text>
-  <rect x="570.0" y="434.0" width="78.0" height="52.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="609.0" y="454.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800">w=6.0</text>
-  <text x="609.0" y="472.0" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">Downward</text>
+  <rect x="570.0" y="434.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
+  <text x="609.0" y="464.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
   <rect x="652.0" y="434.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
   <text x="691.0" y="464.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
-  <rect x="734.0" y="434.0" width="78.0" height="52.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-  <text x="773.0" y="454.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800">w=24.4</text>
-  <text x="773.0" y="472.0" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">Downward</text>
+  <rect x="734.0" y="434.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
+  <text x="773.0" y="464.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
+  <rect x="816.0" y="434.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+  <text x="855.0" y="453.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=83.7</text>
+  <rect x="826.6" y="461.0" width="56.8" height="17" rx="4" fill="#059669"/>
+  <text x="855.0" y="473.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+73.6 Δ</text>
   <rect x="242.0" y="490.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
   <text x="281.0" y="520.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
   <rect x="324.0" y="490.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
@@ -191,12 +218,15 @@
   <rect x="570.0" y="490.0" width="78.0" height="52.0" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="609.0" y="510.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="800">LAYER</text>
   <text x="609.0" y="528.0" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">L5</text>
-  <rect x="652.0" y="490.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
-  <text x="691.0" y="520.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
-  <rect x="734.0" y="490.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
-  <text x="773.0" y="509.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=48.3</text>
-  <rect x="747.8" y="517.0" width="50.4" height="17" rx="4" fill="#059669"/>
-  <text x="773.0" y="529.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+2.1 Δ</text>
+  <rect x="652.0" y="490.0" width="78.0" height="52.0" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="691.0" y="510.0" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="800">w=6.0</text>
+  <text x="691.0" y="528.0" text-anchor="middle" fill="#64748B" font-size="10" font-weight="700">Downward</text>
+  <rect x="734.0" y="490.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
+  <text x="773.0" y="520.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
+  <rect x="816.0" y="490.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+  <text x="855.0" y="509.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=28.8</text>
+  <rect x="829.8" y="517.0" width="50.4" height="17" rx="4" fill="#059669"/>
+  <text x="855.0" y="529.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+4.4 Δ</text>
   <rect x="242.0" y="546.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
   <text x="281.0" y="576.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
   <rect x="324.0" y="546.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
@@ -210,10 +240,12 @@
   <rect x="652.0" y="546.0" width="78.0" height="52.0" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="691.0" y="566.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="800">LAYER</text>
   <text x="691.0" y="584.0" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">L6</text>
-  <rect x="734.0" y="546.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
-  <text x="773.0" y="565.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=12.5</text>
-  <rect x="747.8" y="573.0" width="50.4" height="17" rx="4" fill="#059669"/>
-  <text x="773.0" y="585.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+6.2 Δ</text>
+  <rect x="734.0" y="546.0" width="78.0" height="52.0" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
+  <text x="773.0" y="576.0" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="700">·</text>
+  <rect x="816.0" y="546.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+  <text x="855.0" y="565.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=43.9</text>
+  <rect x="826.6" y="573.0" width="56.8" height="17" rx="4" fill="#059669"/>
+  <text x="855.0" y="585.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+43.9 Δ</text>
   <rect x="242.0" y="602.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
   <text x="281.0" y="632.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
   <rect x="324.0" y="602.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
@@ -229,63 +261,84 @@
   <rect x="734.0" y="602.0" width="78.0" height="52.0" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.6"/>
   <text x="773.0" y="622.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="800">LAYER</text>
   <text x="773.0" y="640.0" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">L7</text>
-  <text x="48.0" y="685.0" fill="#334155" font-size="11.5" font-weight="600">DAG intact, but 0 statistical precedent violation(s) and 4 zero-precedent coupling cell(s) detected.</text>
-  <text x="874.0" y="304.0" fill="#475569" font-size="11" font-weight="800">STATISTICAL PRECEDENT &amp; GUARD OUTLIERS</text>
-  <text x="874.0" y="388.0" fill="#475569" font-size="11" font-weight="800">PUBLIC SURFACE, CONTRACT &amp; SIDE-EFFECT DELTAS</text>
-  <text x="874.0" y="824.0" fill="#475569" font-size="11" font-weight="800">+2 additional surface delta(s) available in HTML &amp; Markdown report</text>
+  <rect x="816.0" y="602.0" width="78.0" height="52.0" rx="6" fill="#ECFDF5" stroke="#10B981" stroke-width="2.2"/>
+  <text x="855.0" y="621.0" text-anchor="middle" fill="#065F46" font-size="11.5" font-weight="800">w=12.5</text>
+  <rect x="829.8" y="629.0" width="50.4" height="17" rx="4" fill="#059669"/>
+  <text x="855.0" y="641.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+6.2 Δ</text>
+  <rect x="242.0" y="658.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
+  <text x="281.0" y="688.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
+  <rect x="324.0" y="658.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
+  <text x="363.0" y="688.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
+  <rect x="406.0" y="658.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
+  <text x="445.0" y="688.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
+  <rect x="488.0" y="658.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
+  <text x="527.0" y="688.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
+  <rect x="570.0" y="658.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
+  <text x="609.0" y="688.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
+  <rect x="652.0" y="658.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
+  <text x="691.0" y="688.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
+  <rect x="734.0" y="658.0" width="78.0" height="52.0" rx="6" fill="#FFFBFB" stroke="#F1F5F9" stroke-width="1.0"/>
+  <text x="773.0" y="688.0" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="700">—</text>
+  <rect x="816.0" y="658.0" width="78.0" height="52.0" rx="6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.6"/>
+  <text x="855.0" y="678.0" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="800">LAYER</text>
+  <text x="855.0" y="696.0" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">L8</text>
+  <text x="48.0" y="741.0" fill="#334155" font-size="11.5" font-weight="600">DAG intact, but 0 statistical precedent violation(s) and 10 zero-precedent coupling cell(s) detected.</text>
+  <text x="956.0" y="304.0" fill="#475569" font-size="11" font-weight="800">STATISTICAL PRECEDENT &amp; GUARD OUTLIERS</text>
+  <text x="956.0" y="388.0" fill="#475569" font-size="11" font-weight="800">PUBLIC SURFACE, CONTRACT &amp; SIDE-EFFECT DELTAS</text>
+  <text x="956.0" y="824.0" fill="#475569" font-size="11" font-weight="800">+5 additional surface delta(s) available in HTML &amp; Markdown report</text>
   <g>
-    <rect x="874.0" y="214.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
-    <rect x="1258.0" y="224.0" width="62.0" height="20" rx="5" fill="#059669"/>
-    <text x="1289.0" y="238.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">PASS</text>
-    <text x="886.0" y="238.0" fill="#0F172A" font-size="12.5" font-weight="700">Fitness Gate: PASS</text>
-    <text x="886.0" y="258.0" fill="#475569" font-size="11">Mechanical Noise Collapsed: 1 file(s) · Precedent Outliers: 0</text>
-    <text x="886.0" y="276.0" fill="#334155" font-size="10.5" font-weight="600">Surface Deltas: 7 · Risk Hotspots: 8 · Policy: Loaded</text>
+    <rect x="956.0" y="214.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+    <rect x="1340.0" y="224.0" width="62.0" height="20" rx="5" fill="#059669"/>
+    <text x="1371.0" y="238.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">PASS</text>
+    <text x="968.0" y="238.0" fill="#0F172A" font-size="12.5" font-weight="700">Fitness Gate: PASS</text>
+    <text x="968.0" y="258.0" fill="#475569" font-size="11">Mechanical Noise Collapsed: 1 file(s) · Precedent Outliers: 0</text>
+    <text x="968.0" y="276.0" fill="#334155" font-size="10.5" font-weight="600">Surface Deltas: 10 · Risk Hotspots: 8 · Policy: Loaded</text>
   </g>
   <g>
-    <rect x="874.0" y="314.0" width="456.0" height="56.0" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
-    <rect x="1258.0" y="324.0" width="62.0" height="20" rx="5" fill="#059669"/>
-    <text x="1289.0" y="338.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">PASS</text>
-    <text x="886.0" y="338.0" fill="#0F172A" font-size="12.5" font-weight="700">Zero Precedent or Peer Guard Outliers</text>
-    <text x="886.0" y="358.0" fill="#475569" font-size="11">All cross-namespace edges &amp; route guards conform to repository h…</text>
+    <rect x="956.0" y="314.0" width="456.0" height="56.0" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.8"/>
+    <rect x="1340.0" y="324.0" width="62.0" height="20" rx="5" fill="#059669"/>
+    <text x="1371.0" y="338.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">PASS</text>
+    <text x="968.0" y="338.0" fill="#0F172A" font-size="12.5" font-weight="700">Zero Precedent or Peer Guard Outliers</text>
+    <text x="968.0" y="358.0" fill="#475569" font-size="11">All cross-namespace edges &amp; route guards conform to repository h…</text>
   </g>
   <g class="v-node" data-entity-id="src.varuna.cli" data-entity-kind="module" style="cursor:pointer;">
-    <rect x="874.0" y="398.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
-    <rect x="1256.4" y="408.0" width="63.6" height="20" rx="5" fill="#059669"/>
-    <text x="1288.2" y="422.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
-    <text x="886.0" y="422.0" fill="#0F172A" font-size="12.5" font-weight="700">[CLI_COMMAND] cli:compile-diagram</text>
-    <text x="886.0" y="442.0" fill="#475569" font-size="11">Module: src.varuna.cli</text>
-    <text x="886.0" y="460.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
+    <rect x="956.0" y="398.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+    <rect x="1338.4" y="408.0" width="63.6" height="20" rx="5" fill="#059669"/>
+    <text x="1370.2" y="422.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
+    <text x="968.0" y="422.0" fill="#0F172A" font-size="12.5" font-weight="700">[CLI_COMMAND] cli:compile-diagram</text>
+    <text x="968.0" y="442.0" fill="#475569" font-size="11">Module: src.varuna.cli</text>
+    <text x="968.0" y="460.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
   </g>
   <g class="v-node" data-entity-id="src.varuna.cli" data-entity-kind="module" style="cursor:pointer;">
-    <rect x="874.0" y="482.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
-    <rect x="1256.4" y="492.0" width="63.6" height="20" rx="5" fill="#059669"/>
-    <text x="1288.2" y="506.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
-    <text x="886.0" y="506.0" fill="#0F172A" font-size="12.5" font-weight="700">[CLI_COMMAND] cli:diff</text>
-    <text x="886.0" y="526.0" fill="#475569" font-size="11">Module: src.varuna.cli</text>
-    <text x="886.0" y="544.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
+    <rect x="956.0" y="482.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+    <rect x="1338.4" y="492.0" width="63.6" height="20" rx="5" fill="#059669"/>
+    <text x="1370.2" y="506.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
+    <text x="968.0" y="506.0" fill="#0F172A" font-size="12.5" font-weight="700">[CLI_COMMAND] cli:diff</text>
+    <text x="968.0" y="526.0" fill="#475569" font-size="11">Module: src.varuna.cli</text>
+    <text x="968.0" y="544.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
   </g>
   <g class="v-node" data-entity-id="src.varuna.cli" data-entity-kind="module" style="cursor:pointer;">
-    <rect x="874.0" y="566.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
-    <rect x="1256.4" y="576.0" width="63.6" height="20" rx="5" fill="#059669"/>
-    <text x="1288.2" y="590.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
-    <text x="886.0" y="590.0" fill="#0F172A" font-size="12.5" font-weight="700">[CLI_COMMAND] cli:install-skill</text>
-    <text x="886.0" y="610.0" fill="#475569" font-size="11">Module: src.varuna.cli</text>
-    <text x="886.0" y="628.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
+    <rect x="956.0" y="566.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+    <rect x="1338.4" y="576.0" width="63.6" height="20" rx="5" fill="#059669"/>
+    <text x="1370.2" y="590.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
+    <text x="968.0" y="590.0" fill="#0F172A" font-size="12.5" font-weight="700">[CLI_COMMAND] cli:install-skill</text>
+    <text x="968.0" y="610.0" fill="#475569" font-size="11">Module: src.varuna.cli</text>
+    <text x="968.0" y="628.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
   </g>
   <g class="v-node" data-entity-id="src.varuna.enrichment.llm_agent" data-entity-kind="module" style="cursor:pointer;">
-    <rect x="874.0" y="650.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
-    <rect x="1256.4" y="660.0" width="63.6" height="20" rx="5" fill="#059669"/>
-    <text x="1288.2" y="674.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
-    <text x="886.0" y="674.0" fill="#0F172A" font-size="12.5" font-weight="700">[CONTRACT_SCHEMA] compile_diagram_to_policy</text>
-    <text x="886.0" y="694.0" fill="#475569" font-size="11">Module: src.varuna.enrichment.llm_agent</text>
-    <text x="886.0" y="712.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
+    <rect x="956.0" y="650.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+    <rect x="1338.4" y="660.0" width="63.6" height="20" rx="5" fill="#059669"/>
+    <text x="1370.2" y="674.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
+    <text x="968.0" y="674.0" fill="#0F172A" font-size="12.5" font-weight="700">[CONTRACT_SCHEMA] compile_diagram_to_policy</text>
+    <text x="968.0" y="694.0" fill="#475569" font-size="11">Module: src.varuna.enrichment.llm_agent</text>
+    <text x="968.0" y="712.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
   </g>
   <g class="v-node" data-entity-id="src.varuna.enrichment.llm_agent" data-entity-kind="module" style="cursor:pointer;">
-    <rect x="874.0" y="734.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
-    <rect x="1256.4" y="744.0" width="63.6" height="20" rx="5" fill="#059669"/>
-    <text x="1288.2" y="758.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
-    <text x="886.0" y="758.0" fill="#0F172A" font-size="12.5" font-weight="700">[CONTRACT_SCHEMA] enrich_diff_with_vlm</text>
-    <text x="886.0" y="778.0" fill="#475569" font-size="11">Module: src.varuna.enrichment.llm_agent</text>
-    <text x="886.0" y="796.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
+    <rect x="956.0" y="734.0" width="456.0" height="74.0" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+    <rect x="1338.4" y="744.0" width="63.6" height="20" rx="5" fill="#059669"/>
+    <text x="1370.2" y="758.0" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="800">+ ADDED</text>
+    <text x="968.0" y="758.0" fill="#0F172A" font-size="12.5" font-weight="700">[CONTRACT_SCHEMA] enrich_diff_with_vlm</text>
+    <text x="968.0" y="778.0" fill="#475569" font-size="11">Module: src.varuna.enrichment.llm_agent</text>
+    <text x="968.0" y="796.0" fill="#334155" font-size="10.5" font-weight="600">FX: External HTTP / LLM APIs (HTTPS / REST)</text>
   </g>
 </svg>
