@@ -1,4 +1,4 @@
-"""Typer + Rich CLI and pipeline orchestrator for Project Varuna."""
+"""Typer + Rich CLI entrypoint for Project Varuna."""
 
 from __future__ import annotations
 
@@ -6,128 +6,35 @@ import logging
 from pathlib import Path
 
 import typer
-from rich.console import Console
-from rich.logging import RichHandler
-from rich.panel import Panel
-from rich.table import Table
 
-from varuna.emitters import (
-    OutputEngine,
-    emit_likec4_dsl,
-    emit_markdown_report,
-    emit_structurizr_dsl,
+from varuna.app.console_render import (
+    console,
+    print_compiled_policy,
+    print_console_summary,
+    print_diff_console_summary,
 )
-from varuna.enrichment.llm_agent import enrich_components_with_llm
-from varuna.graph.builder import GraphBuilder
-from varuna.models.graph_schema import AnalysisResult
+from varuna.app.pipeline import run_analysis, run_diff
+from varuna.diff.git_loader import GitDiffError
+from varuna.diff.skill_installer import (
+    SkillAgentTarget,
+    SkillInstallScope,
+    install_varuna_skill,
+)
+from varuna.emitters import OutputEngine
+from varuna.emitters.likec4_emitter import emit_likec4_dsl
+from varuna.emitters.report_emitter import emit_markdown_report
+from varuna.emitters.structurizr_emitter import emit_structurizr_dsl
+from varuna.enrichment.llm_agent import compile_diagram_to_policy
+from varuna.models.diff_schema import FailOnThreshold, ViewLens
+
+__all__ = ["app", "console", "run_analysis", "run_diff"]
 
 app = typer.Typer(
     name="varuna",
-    help="Project Varuna: Automated C4 Architecture & Modularity Discovery Engine (AST + Louvain + LikeC4 / Structurizr).",
+    help="Project Varuna: Automated C4 Architecture & Modularity Discovery Engine + Visual Changeset Diff.",
     add_completion=False,
 )
-console = Console()
 logger = logging.getLogger(__name__)
-
-
-def _configure_logging(verbose: bool) -> None:
-    """Configure terminal logging for the `varuna` namespace based on the verbose flag."""
-    varuna_logger = logging.getLogger("varuna")
-    varuna_logger.handlers.clear()
-    varuna_logger.propagate = False
-
-    if verbose:
-        handler = RichHandler(
-            console=console,
-            show_time=False,
-            show_path=False,
-            markup=True,
-            rich_tracebacks=True,
-        )
-        handler.setFormatter(logging.Formatter("%(message)s"))
-        varuna_logger.addHandler(handler)
-        varuna_logger.setLevel(logging.DEBUG)
-    else:
-        varuna_logger.addHandler(logging.NullHandler())
-        varuna_logger.setLevel(logging.WARNING)
-
-
-def run_analysis(
-    repo_path: Path,
-    openapi_path: Path | None = None,
-    resolution: float = 1.0,
-    use_llm: bool = False,
-    include_tests: bool = False,
-    verbose: bool = False,
-) -> AnalysisResult:
-    """Execute the full Project Varuna 5-stage analysis pipeline on a repository."""
-    _configure_logging(verbose=verbose)
-
-    repo_root = repo_path.resolve()
-    project_name = repo_root.name
-
-    logger.info(
-        "Starting Project Varuna analysis for '%s' at %s (resolution=%.2f, llm=%s, include_tests=%s)",
-        project_name,
-        repo_root,
-        resolution,
-        use_llm,
-        include_tests,
-    )
-
-    # Stage 1-3: AST + Optional OpenAPI + Infra scan -> NetworkX DiGraph -> Centrality -> Louvain -> Drift
-    builder = GraphBuilder(
-        repo_root=repo_root,
-        openapi_path=openapi_path,
-        include_tests=include_tests,
-    )
-    (
-        _graph,
-        nodes,
-        edges,
-        external_boundaries,
-        unmatched_routes,
-        utility_sinks,
-        topological_entrypoints,
-        components,
-        modularity_score,
-        alignment_score,
-        drift_issues,
-    ) = builder.analyze_graph(resolution=resolution)
-
-    # Stage 4: Semantic Component Naming (Heuristic + Optional LLM Agent)
-    enrich_components_with_llm(components, nodes, use_llm=use_llm)
-
-    languages_detected = sorted(
-        {n.language for n in nodes.values()},
-        key=lambda lang: lang.value,
-    )
-
-    logger.info(
-        "Analysis pipeline finished for '%s': %d modules, %d edges, %d C3 components (Q=%.4f, alignment=%.1f%%).",
-        project_name,
-        len(nodes),
-        len(edges),
-        len(components),
-        modularity_score,
-        alignment_score * 100,
-    )
-
-    return AnalysisResult(
-        project_name=project_name,
-        root_path=str(repo_root),
-        languages_detected=languages_detected,
-        nodes=nodes,
-        edges=edges,
-        external_boundaries=external_boundaries,
-        utility_sinks=utility_sinks,
-        topological_entrypoints=topological_entrypoints,
-        components=components,
-        unmatched_openapi_routes=unmatched_routes,
-        modularity_score=modularity_score,
-        namespace_alignment_score=alignment_score,
-        drift_issues=drift_issues,
-    )
 
 
 @app.command("analyze")
@@ -216,7 +123,7 @@ def analyze_command(
         logger.info("[Stage 5/5] Writing raw graph JSON to %s...", json_file)
         json_file.write_text(result.model_dump_json(indent=2), encoding="utf-8")
 
-    _print_console_summary(result, c4_file, report_file, structurizr_file)
+    print_console_summary(result, c4_file, report_file, structurizr_file)
 
 
 @app.command("inspect")
@@ -243,88 +150,210 @@ def inspect_command(
 ) -> None:
     """Inspect a repository's centrality sinks, entrypoints, and Louvain C3 clusters in the terminal."""
     result = run_analysis(repo_path=repo_path, resolution=resolution, verbose=verbose)
-    _print_console_summary(result, None, None)
+    print_console_summary(result, None, None)
 
 
-def _print_console_summary(
-    result: AnalysisResult,
-    c4_file: Path | None,
-    report_file: Path | None,
-    structurizr_file: Path | None = None,
+@app.command("diff")
+def diff_command(
+    repo_path: Path = typer.Argument(
+        Path("."),
+        exists=True,
+        file_okay=False,
+        dir_okay=True,
+        help="Path to the target Git repository root.",
+    ),
+    ref_spec: str | None = typer.Argument(
+        None,
+        help="Optional git ref or range (e.g. 'main...HEAD', 'HEAD~2..HEAD'). Omit to diff HEAD vs working tree.",
+    ),
+    output_dir: Path = typer.Option(
+        Path("./docs/architecture/diff"),
+        "--output",
+        "-o",
+        help="Directory where PNG/SVG visual diffs, interactive HTML, LikeC4, Markdown, and JSON will be written.",
+    ),
+    base_ref: str | None = typer.Option(
+        None,
+        "--base",
+        "-b",
+        help=(
+            "Explicit baseline git ref (defaults to 'HEAD' for working-tree diff). "
+            "Compared from its merge-base with the head, like a PR; pass 'A..B' for a two-dot diff."
+        ),
+    ),
+    head_ref: str | None = typer.Option(
+        None,
+        "--head",
+        help="Explicit head git ref (defaults to live working tree including untracked source files).",
+    ),
+    commit: str | None = typer.Option(
+        None,
+        "--commit",
+        "-c",
+        help="Analyze a single git commit (<sha>~1..<sha>).",
+    ),
+    pr: str | None = typer.Option(
+        None,
+        "--pr",
+        help="Optional GitHub PR number or URL to pull title/body/refs via `gh pr view`.",
+    ),
+    goal: str | None = typer.Option(
+        None,
+        "--goal",
+        "-g",
+        help="Explicit architectural/feature goal to verify against the changeset.",
+    ),
+    goal_file: Path | None = typer.Option(
+        None,
+        "--goal-file",
+        help="Path to a Markdown or text file describing the intended goal/plan.",
+    ),
+    policy_path: Path | None = typer.Option(
+        None,
+        "--policy",
+        help="Optional path to a `.varuna.yaml` architectural policy file.",
+    ),
+    view: ViewLens = typer.Option(
+        ViewLens.ALL,
+        "--view",
+        "-V",
+        case_sensitive=False,
+        help="Architectural view focus: 'matrix' (Surface/Layer Matrix), 'flow' (Temporal Sequence Flow), or 'all'.",
+    ),
+    fail_on: FailOnThreshold = typer.Option(
+        FailOnThreshold.NONE,
+        "--fail-on",
+        case_sensitive=False,
+        help=(
+            "Exit with code 2 if the alignment verdict or fitness gate meets or worsens the threshold: "
+            "'deviated' (DEVIATED or CRITICAL_VIOLATION) or 'drifting' (anything but ALIGNED + PASS)."
+        ),
+    ),
+    openapi_path: Path | None = typer.Option(
+        None,
+        "--openapi",
+        help="Optional path to an OpenAPI/Swagger specification.",
+    ),
+    resolution: float = typer.Option(
+        1.0,
+        "--resolution",
+        "-r",
+        help="Louvain community resolution parameter.",
+    ),
+    llm: bool = typer.Option(
+        False,
+        "--llm/--no-llm",
+        help="Invoke multimodal VLM/LLM with deterministic behavioral slices for goal & architectural critique.",
+    ),
+    include_tests: bool = typer.Option(
+        False,
+        "--include-tests",
+        help="Include test/spec files in the architecture graph.",
+    ),
+    verbose: bool = typer.Option(
+        False,
+        "--verbose",
+        "-v",
+        help="Enable verbose terminal logging.",
+    ),
 ) -> None:
-    langs = ", ".join(lang.value.title() for lang in result.languages_detected) or "None"
-    console.print(
-        Panel.fit(
-            f"[bold cyan]Project Varuna[/bold cyan] — C4 Architecture & Network Science Summary for [bold]{result.project_name}[/bold]\n"
-            f"Languages: [green]{langs}[/green] | Modules: [bold]{len(result.nodes)}[/bold] | "
-            f"Edges: [bold]{len(result.edges)}[/bold] | "
-            f"Modularity Q: [bold yellow]{result.modularity_score:.4f}[/bold yellow] | "
-            f"Folder Alignment: [bold magenta]{result.namespace_alignment_score:.1%}[/bold magenta]",
-            border_style="cyan",
+    """Deterministically analyze and visually render a changeset's architectural impact, fitness gate, and goal completion."""
+    try:
+        diff_result, artifacts = run_diff(
+            repo_path=repo_path,
+            output_dir=output_dir,
+            ref_spec=ref_spec,
+            base_ref=base_ref,
+            head_ref=head_ref,
+            commit=commit,
+            pr=pr,
+            goal=goal,
+            goal_file=goal_file,
+            policy_path=policy_path,
+            openapi_path=openapi_path,
+            view=view,
+            resolution=resolution,
+            use_llm=llm,
+            include_tests=include_tests,
+            verbose=verbose,
         )
+    except GitDiffError as exc:
+        console.print(f"[bold red]Git Diff Error:[/bold red] {exc}")
+        raise typer.Exit(code=1) from exc
+
+    print_diff_console_summary(diff_result, artifacts, view=view)
+
+    if diff_result.alignment.breaches(fail_on):
+        raise typer.Exit(code=2)
+
+
+@app.command("compile-diagram")
+def compile_diagram_command(
+    image_path: Path = typer.Argument(
+        ...,
+        exists=True,
+        file_okay=True,
+        dir_okay=False,
+        help="Path to a human-authored reference architecture diagram image (.png, .jpg, .webp).",
+    ),
+    output: Path = typer.Option(
+        Path(".varuna.yaml"),
+        "--output",
+        "-o",
+        help="Output path for the compiled `.varuna.yaml` architectural policy file.",
+    ),
+) -> None:
+    """Compile a human reference architecture diagram (.png/.jpg/.webp) into a deterministic `.varuna.yaml` policy via VLM."""
+    try:
+        policy = compile_diagram_to_policy(image_path=image_path, output_policy_path=output)
+    except (RuntimeError, ValueError, OSError) as exc:
+        console.print(f"[bold red]Diagram Compilation Error:[/bold red] {exc}")
+        raise typer.Exit(code=1) from exc
+
+    print_compiled_policy(image_path, output, policy)
+
+
+@app.command("install-skill")
+def install_skill_command(
+    target: SkillAgentTarget = typer.Option(
+        SkillAgentTarget.ALL,
+        "--target",
+        "-t",
+        case_sensitive=False,
+        help="Coding agent target ('antigravity', 'claude', 'codex', or 'all').",
+    ),
+    scope: SkillInstallScope = typer.Option(
+        SkillInstallScope.WORKSPACE,
+        "--scope",
+        "-s",
+        case_sensitive=False,
+        help="Install into 'workspace' (.agents/skills, .claude/skills) or user 'global' config.",
+    ),
+    workspace_root: Path = typer.Option(
+        Path("."),
+        "--workspace",
+        "-w",
+        help="Workspace root directory when `--scope workspace` is used.",
+    ),
+    dest: Path | None = typer.Option(
+        None,
+        "--dest",
+        help="Optional explicit parent directory override for `varuna-diff/SKILL.md`.",
+    ),
+) -> None:
+    """Install the portable `varuna-diff` VLM Agent Skill (`SKILL.md`) for Antigravity, Claude Code, and Codex."""
+    written = install_varuna_skill(
+        target=target,
+        scope=scope,
+        workspace_root=workspace_root,
+        dest_override=dest,
     )
-
-    # Table 1: Utility Sinks Pruned
-    if result.utility_sinks:
-        sink_table = Table(title="Centrality-Pruned Cross-Cutting Utility Sinks", show_lines=False)
-        sink_table.add_column("Module ID", style="cyan")
-        sink_table.add_column("In-Deg", justify="right")
-        sink_table.add_column("Out-Deg", justify="right")
-        sink_table.add_column("PageRank", justify="right", style="yellow")
-        sink_table.add_column("Reason", style="dim")
-        for sid in result.utility_sinks:
-            n = result.nodes[sid]
-            sink_table.add_row(
-                sid,
-                str(n.in_degree),
-                str(n.out_degree),
-                f"{n.pagerank:.4f}",
-                n.utility_reason,
-            )
-        console.print(sink_table)
-
-    # Table 2: Discovered C3 Components
-    comp_table = Table(title="Louvain-Discovered C3 Architectural Components", show_lines=True)
-    comp_table.add_column("Component ID", style="bold green")
-    comp_table.add_column("Name", style="bold")
-    comp_table.add_column("Technology", style="cyan")
-    comp_table.add_column("Modules", justify="right")
-    comp_table.add_column("Cohesion", justify="right", style="magenta")
-    comp_table.add_column("Depends On (C3)", style="yellow")
-
-    for comp in result.components:
-        deps_str = (
-            ", ".join(
-                f"{dst} (w={w:.1f})" for dst, w in sorted(comp.outbound_component_deps.items())
-            )
-            or "—"
-        )
-        comp_table.add_row(
-            comp.id,
-            comp.name,
-            comp.technology,
-            str(len(comp.node_ids)),
-            f"{comp.internal_cohesion:.0%}",
-            deps_str,
-        )
-    console.print(comp_table)
-
-    if report_file and (c4_file or structurizr_file):
-        artifact_lines = ["\n[bold green]Generated Artifacts:[/bold green]"]
-        if c4_file:
-            artifact_lines.append(f"  • LikeC4 DSL:      [underline]{c4_file}[/underline]")
-        if structurizr_file:
-            artifact_lines.append(f"  • Structurizr DSL: [underline]{structurizr_file}[/underline]")
-        artifact_lines.append(f"  • Drift Report:    [underline]{report_file}[/underline]")
-        if c4_file:
-            artifact_lines.append(
-                f"  • LikeC4 UI:       [dim]npx likec4 start {c4_file.parent.as_posix()}[/dim]"
-            )
-        if structurizr_file:
-            artifact_lines.append(
-                f'  • Structurizr UI:  [dim]docker run -it --rm -p 8080:8080 -v "{structurizr_file.parent.resolve().as_posix()}:/usr/local/structurizr" structurizr/stucturizr local[/dim]'
-            )
-        console.print("\n".join(artifact_lines))
+    lines = [
+        f"[bold green]Installed `{len(written)}` portable `varuna-diff` skill bundle(s):[/bold green]"
+    ]
+    for p in written:
+        lines.append(f"  • [underline]{p}[/underline]")
+    console.print("\n".join(lines))
 
 
 if __name__ == "__main__":

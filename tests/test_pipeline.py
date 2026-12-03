@@ -53,18 +53,24 @@ def test_dogfood_self_analysis() -> None:
     assert result.namespace_alignment_score >= 0.80
 
     # 5. Verify LikeC4 DSL, Structurizr DSL, & Markdown report generation
+    # Assert only the large, stable packages by name. Small packages such as `graph` (4 modules)
+    # and `enrichment` (2) fall under Louvain's resolution limit as the codebase grows and are
+    # merged into a neighbouring component, so their component ids are not stable.
     likec4_dsl = generate_likec4_string(result)
     assert "specification {" in likec4_dsl
     assert "view c3_components of" in likec4_dsl
-    assert "comp_extractors" in likec4_dsl
-    assert "comp_graph" in likec4_dsl
+    for comp_id in ("comp_extractors", "comp_diff", "comp_emitters"):
+        assert comp_id in likec4_dsl
+
+    clustered = {nid for c in result.components for nid in c.node_ids}
+    assert "src.varuna.graph.clustering" in clustered
 
     structurizr_dsl = generate_structurizr_string(result)
     assert "!identifiers hierarchical" in structurizr_dsl
     assert "softwareSystem" in structurizr_dsl
     assert "c3_components" in structurizr_dsl
-    assert "comp_extractors = component" in structurizr_dsl
-    assert "comp_graph = component" in structurizr_dsl
+    for comp_id in ("comp_extractors", "comp_diff", "comp_emitters"):
+        assert f"{comp_id} = component" in structurizr_dsl
 
     md_report = generate_markdown_report_string(result)
     assert "Newman-Girvan Modularity" in md_report

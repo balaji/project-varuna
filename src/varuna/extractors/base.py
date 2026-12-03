@@ -10,7 +10,13 @@ from typing import ClassVar
 
 from tree_sitter import Node
 
-from varuna.models.graph_schema import CodeNode, Language
+from varuna.models.graph_schema import (
+    CodeNode,
+    EntrypointInfo,
+    EntrypointKind,
+    Language,
+    RouteEndpoint,
+)
 
 WRAPPER_DIRS: set[str] = {"src", "lib", "app", "packages", "services"}
 
@@ -71,6 +77,29 @@ def walk_tree(root: Node) -> Iterator[Node]:
 def node_text(node: Node, source_bytes: bytes) -> str:
     """Decode UTF-8 slice for a Tree-sitter node."""
     return source_bytes[node.start_byte : node.end_byte].decode("utf-8", errors="replace")
+
+
+def append_unique(items: list[str], value: str) -> None:
+    """Append a non-empty value to a list only if it is not already present."""
+    if value and value not in items:
+        items.append(value)
+
+
+def add_http_route(
+    node_model: CodeNode, verb: str, path: str, handler_symbol: str, detail: str
+) -> None:
+    """Record an HTTP route endpoint and its matching HTTP_ROUTE entrypoint on a CodeNode."""
+    node_model.routes.append(
+        RouteEndpoint(
+            method=verb,
+            path=path,
+            handler_symbol=handler_symbol,
+            source_file=node_model.relative_path,
+        )
+    )
+    node_model.entrypoints.append(
+        EntrypointInfo(kind=EntrypointKind.HTTP_ROUTE, name=f"{verb} {path}", detail=detail)
+    )
 
 
 class BaseASTExtractor(ABC):
