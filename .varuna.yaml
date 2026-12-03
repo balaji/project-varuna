@@ -1,0 +1,29 @@
+# Project Varuna Architectural Policy (Dogfood Configuration)
+version: 1
+
+layers:
+  - name: orchestration
+    namespaces: [cli]
+  - name: delivery_and_diff
+    namespaces: [diff, emitters]
+  - name: graph_and_enrichment
+    namespaces: [graph, enrichment]
+  - name: extraction
+    namespaces: [extractors]
+  - name: foundation
+    namespaces: [models]
+
+forbid_dependencies:
+  - from: models
+    to: "*"
+    severity: CRITICAL
+    reason: "Foundational Pydantic schemas in `models` must remain pure leaf sinks with zero upward dependencies."
+  - from: extractors
+    to: emitters
+    severity: CRITICAL
+    reason: "AST/Spec extractors must never depend on presentation or DSL emitters."
+
+thresholds:
+  aligned_min_score: 85.0
+  drifting_min_score: 65.0
+  max_module_fan_out: 10

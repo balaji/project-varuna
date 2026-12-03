@@ -52,24 +52,61 @@ model {
   }
 
   project_varuna = system 'project-varuna' {
-    description 'Automated C4 model (Modularity Q=0.28, Alignment=100%)'
+    description 'Automated C4 model (Modularity Q=0.63, Alignment=100%)'
 
     core_app = container 'project-varuna Application' {
       technology 'Python'
       description 'Primary application runtime containing Louvain-discovered C3 components'
 
-      comp_cli = component 'CLI Pipeline Orchestrator' {
+      comp_cli = component 'CLI & Orchestration Entrypoint' {
         technology 'Python · Typer / CLI'
-        description 'Orchestrates static analysis and inspection workflows via a command-line interface.'
+        description 'Typer + Rich CLI and pipeline orchestrator for Project Varuna.'
         mod_cli_src_varuna_cli = module 'cli' {
           technology 'src/varuna/cli.py'
           description 'Typer + Rich CLI and pipeline orchestrator for Project Varuna.'
         }
       }
 
-      comp_extractors = component 'AST and Spec Extractors' {
+      comp_emitters = component 'LikeC4 & Report Emitters' {
         technology 'Python'
-        description 'Parses source code ASTs, OpenAPI specifications, and infrastructure manifests to extract architectural symbols and dependencies.'
+        description 'LikeC4 DSL, Structurizr DSL, visual SVG/PNG/HTML diff, and Markdown report emitters (8 modules).'
+        mod_emitters_src_varuna_emitters = module 'emitters' {
+          technology 'src/varuna/emitters/__init__.py'
+          description 'LikeC4 DSL, Structurizr DSL, visual SVG/PNG/HTML diff, and Markdown report emitters.'
+        }
+        mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter = module 'diff_html_emitter' {
+          technology 'src/varuna/emitters/diff_html_emitter.py'
+          description 'Self-contained offline interactive HTML Changeset Architecture Explorer (`varuna-diff.html`).'
+        }
+        mod_diff_report_emitter_src_varuna_emitters_diff_report_emitter = module 'diff_report_emitter' {
+          technology 'src/varuna/emitters/diff_report_emitter.py'
+          description 'Annotated LikeC4 Diff DSL (`architecture-diff.c4`) and Markdown Changeset Report (`varuna-diff.md`) emitters.'
+        }
+        mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter = module 'diff_visual_emitter' {
+          technology 'src/varuna/emitters/diff_visual_emitter.py'
+          description 'Zero-Node deterministic SVG and 2x Retina PNG visual renderer for `VisualScene` diagrams.'
+        }
+        mod_likec4_emitter_src_varuna_emitters_likec4_emitter = module 'likec4_emitter' {
+          technology 'src/varuna/emitters/likec4_emitter.py'
+          description 'Generates valid, hierarchical LikeC4 DSL (.c4) files across C1, C2, C3, and C4 zoom levels.'
+        }
+        mod_report_emitter_src_varuna_emitters_report_emitter = module 'report_emitter' {
+          technology 'src/varuna/emitters/report_emitter.py'
+          description 'Generates a Markdown Architecture & Modularity Drift Report with embedded Mermaid C3 diagrams.'
+        }
+        mod_structurizr_emitter_src_varuna_emitters_structurizr_emitter = module 'structurizr_emitter' {
+          technology 'src/varuna/emitters/structurizr_emitter.py'
+          description 'Generates valid, hierarchical Structurizr DSL (workspace.dsl) files across C1, C2, and C3 views with C4 module properties.'
+        }
+        mod_visual_layout_src_varuna_emitters_visual_layout = module 'visual_layout' {
+          technology 'src/varuna/emitters/visual_layout.py'
+          description 'Deterministic layered hierarchical layout engine for C3 Impact Maps and C4 Blast-Radius Swimlanes.'
+        }
+      }
+
+      comp_extractors = component 'AST & Spec Extractors' {
+        technology 'Python'
+        description 'Base Tree-sitter AST extractor interface and path normalization helpers (7 modules).'
         mod_base_src_varuna_extractors_base = module 'base' {
           technology 'src/varuna/extractors/base.py'
           description 'Base Tree-sitter AST extractor interface and path normalization helpers.'
@@ -100,9 +137,38 @@ model {
         }
       }
 
-      comp_graph = component 'Graph Analytics Engine' {
+      comp_diff = component 'Changeset Diff & Alignment Engine' {
         technology 'Python'
-        description 'Constructs dependency graphs and executes network science algorithms to detect components, centrality, and drift.'
+        description 'Deterministic 0-100 architectural alignment engine and optional `.varuna.yaml` policy evaluator (6 modules).'
+        mod_alignment_src_varuna_diff_alignment = module 'alignment' {
+          technology 'src/varuna/diff/alignment.py'
+          description 'Deterministic 0-100 architectural alignment engine and optional `.varuna.yaml` policy evaluator.'
+        }
+        mod_engine_src_varuna_diff_engine = module 'engine' {
+          technology 'src/varuna/diff/engine.py'
+          description 'Deterministic before/after graph delta engine, C3 component anchoring, and blast-radius computation.'
+        }
+        mod_git_loader_src_varuna_diff_git_loader = module 'git_loader' {
+          technology 'src/varuna/diff/git_loader.py'
+          description 'Git snapshot extractor and changeset metadata loader for `varuna diff`.'
+        }
+        mod_goal_evaluator_src_varuna_diff_goal_evaluator = module 'goal_evaluator' {
+          technology 'src/varuna/diff/goal_evaluator.py'
+          description 'Deterministic priority goal discovery and AST/graph wiring completeness checks.'
+        }
+        mod_personas_src_varuna_diff_personas = module 'personas' {
+          technology 'src/varuna/diff/personas.py'
+          description 'Deterministic Senior (Risk Triage) and Junior (Execution Walkthrough & Coaching) persona lenses.'
+        }
+        mod_skill_installer_src_varuna_diff_skill_installer = module 'skill_installer' {
+          technology 'src/varuna/diff/skill_installer.py'
+          description 'Portable cross-agent `varuna-diff` Skill bundle & installer for Antigravity, Claude Code, and Codex.'
+        }
+      }
+
+      comp_graph = component 'Network Science & Graph Engine' {
+        technology 'Python'
+        description 'NetworkX dependency graph builder and unified graph-science pipeline coordinator (4 modules).'
         mod_builder_src_varuna_graph_builder = module 'builder' {
           technology 'src/varuna/graph/builder.py'
           description 'NetworkX dependency graph builder and unified graph-science pipeline coordinator.'
@@ -121,35 +187,26 @@ model {
         }
       }
 
-      comp_emitters = component 'Architecture Report Emitter' {
+      comp_enrichment = component 'Semantic Enrichment & Naming' {
         technology 'Python'
-        description 'Generates LikeC4 architecture definitions and comprehensive Markdown drift reports from graph analysis results.'
-        mod_likec4_emitter_src_varuna_emitters_likec4_emitter = module 'likec4_emitter' {
-          technology 'src/varuna/emitters/likec4_emitter.py'
-          description 'Generates valid, hierarchical LikeC4 DSL (.c4) files across C1, C2, C3, and C4 zoom levels.'
-        }
-        mod_report_emitter_src_varuna_emitters_report_emitter = module 'report_emitter' {
-          technology 'src/varuna/emitters/report_emitter.py'
-          description 'Generates a Markdown Architecture & Modularity Drift Report with embedded Mermaid C3 diagrams.'
-        }
-      }
-
-      comp_enrichment = component 'Semantic Component Enricher' {
-        technology 'Python'
-        description 'Infers human-readable names and descriptions for detected components using heuristic analysis and language models.'
+        description 'Deterministic TF-IDF, docstring, and symbol-based C3 component namer (zero-API-key default) (2 modules).'
         mod_heuristic_namer_src_varuna_enrichment_heuristic_namer = module 'heuristic_namer' {
           technology 'src/varuna/enrichment/heuristic_namer.py'
           description 'Deterministic TF-IDF, docstring, and symbol-based C3 component namer (zero-API-key default).'
         }
         mod_llm_agent_src_varuna_enrichment_llm_agent = module 'llm_agent' {
           technology 'src/varuna/enrichment/llm_agent.py'
-          description 'Optional LLM Agent for semantic C3 component synthesis (supports Gemini, OpenAI, and Anthropic).'
+          description 'Optional LLM & Multimodal VLM Gateway for semantic C3 synthesis and changeset review (Gemini, OpenAI, Anthropic).'
         }
       }
 
-      comp_models = component 'Core Domain Models' {
+      comp_models = component 'Core Graph Schema & Models' {
         technology 'Python · Shared Schema / Sink'
-        description 'Defines Pydantic schemas and entity types representing architectural nodes, edges, and graph metadata.'
+        description 'Cross-cutting foundational models/utilities (ChangeStatus, AlignmentVerdict, GoalVerdict, GoalSource) referenced across 2 module(s).'
+        mod_diff_schema_src_varuna_models_diff_schema = module 'diff_schema' {
+          technology 'src/varuna/models/diff_schema.py'
+          description 'Pydantic schemas for deterministic changeset architectural diffs, alignment scoring, policies, and personas.'
+        }
         mod_graph_schema_src_varuna_models_graph_schema = module 'graph_schema' {
           technology 'src/varuna/models/graph_schema.py'
           description 'Core Pydantic schema definitions for C1-C4 architectural graphs, metrics, and drift analysis.'
@@ -163,48 +220,156 @@ model {
   consumer -> project_varuna.core_app.comp_cli 'cli:analyze, cli:inspect'
 
   // --- C3 Inter-Component Dependencies (Louvain Aggregated) ---
-  project_varuna.core_app.comp_cli -> project_varuna.core_app.comp_emitters 'Depends on (w=7.2)'
-  project_varuna.core_app.comp_cli -> project_varuna.core_app.comp_enrichment 'Depends on (w=3.6)'
+  project_varuna.core_app.comp_cli -> project_varuna.core_app.comp_diff 'Depends on (w=17.7)'
+  project_varuna.core_app.comp_cli -> project_varuna.core_app.comp_emitters 'Depends on (w=30.9)'
+  project_varuna.core_app.comp_cli -> project_varuna.core_app.comp_enrichment 'Depends on (w=7.2)'
   project_varuna.core_app.comp_cli -> project_varuna.core_app.comp_graph 'Depends on (w=4.6)'
-  project_varuna.core_app.comp_cli -> project_varuna.core_app.comp_models 'Depends on (w=3.6)'
+  project_varuna.core_app.comp_cli -> project_varuna.core_app.comp_models 'Depends on (w=8.3)'
+  project_varuna.core_app.comp_emitters -> project_varuna.core_app.comp_models 'Depends on (w=23.5)'
   project_varuna.core_app.comp_extractors -> project_varuna.core_app.comp_models 'Depends on (w=46.2)'
+  project_varuna.core_app.comp_diff -> project_varuna.core_app.comp_extractors 'Depends on (w=1.4)'
+  project_varuna.core_app.comp_diff -> project_varuna.core_app.comp_graph 'Depends on (w=4.6)'
+  project_varuna.core_app.comp_diff -> project_varuna.core_app.comp_models 'Depends on (w=85.7)'
   project_varuna.core_app.comp_graph -> project_varuna.core_app.comp_extractors 'Depends on (w=6.0)'
   project_varuna.core_app.comp_graph -> project_varuna.core_app.comp_models 'Depends on (w=24.4)'
-  project_varuna.core_app.comp_emitters -> project_varuna.core_app.comp_models 'Depends on (w=6.2)'
-  project_varuna.core_app.comp_enrichment -> project_varuna.core_app.comp_models 'Depends on (w=6.2)'
+  project_varuna.core_app.comp_enrichment -> project_varuna.core_app.comp_models 'Depends on (w=11.7)'
 
   // --- C3 Component to External & Datastore Boundaries ---
+  project_varuna.core_app.comp_emitters -> networkx_graph_runtime 'Uses (NetworkX / SciPy)'
   project_varuna.core_app.comp_extractors -> tree_sitter_ast_runtime 'Uses (Native C / Tree-sitter)'
+  project_varuna.core_app.comp_diff -> networkx_graph_runtime 'Uses (NetworkX / SciPy)'
   project_varuna.core_app.comp_graph -> networkx_graph_runtime 'Uses (NetworkX / SciPy)'
   project_varuna.core_app.comp_enrichment -> external_http_llm_apis 'Uses (HTTPS / REST)'
 
   // --- C4 Module-Level AST Dependencies ---
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_git_loader_src_varuna_diff_git_loader 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_goal_evaluator_src_varuna_diff_goal_evaluator 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_personas_src_varuna_diff_personas 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_skill_installer_src_varuna_diff_skill_installer 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_diff_report_emitter_src_varuna_emitters_diff_report_emitter 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter 'imports'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_likec4_emitter_src_varuna_emitters_likec4_emitter 'imports'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_report_emitter_src_varuna_emitters_report_emitter 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_structurizr_emitter_src_varuna_emitters_structurizr_emitter 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_enrichment.mod_heuristic_namer_src_varuna_enrichment_heuristic_namer 'imports'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent 'imports'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_graph.mod_builder_src_varuna_graph_builder 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_git_loader_src_varuna_diff_git_loader 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_goal_evaluator_src_varuna_diff_goal_evaluator 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_personas_src_varuna_diff_personas 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_skill_installer_src_varuna_diff_skill_installer 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_diff_report_emitter_src_varuna_emitters_diff_report_emitter 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter 'references_constant'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_likec4_emitter_src_varuna_emitters_likec4_emitter 'references_constant'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_report_emitter_src_varuna_emitters_report_emitter 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_structurizr_emitter_src_varuna_emitters_structurizr_emitter 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_enrichment.mod_heuristic_namer_src_varuna_enrichment_heuristic_namer 'references_constant'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent 'references_constant'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_graph.mod_builder_src_varuna_graph_builder 'references_constant'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_graph.mod_builder_src_varuna_graph_builder 'calls'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent 'calls'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'calls'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine 'calls'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_personas_src_varuna_diff_personas 'calls'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_goal_evaluator_src_varuna_diff_goal_evaluator 'calls'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'calls'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter 'calls'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter 'calls'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_diff_report_emitter_src_varuna_emitters_diff_report_emitter 'calls'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_likec4_emitter_src_varuna_emitters_likec4_emitter 'calls'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_structurizr_emitter_src_varuna_emitters_structurizr_emitter 'calls'
   project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_emitters.mod_report_emitter_src_varuna_emitters_report_emitter 'calls'
+  project_varuna.core_app.comp_cli.mod_cli_src_varuna_cli -> project_varuna.core_app.comp_diff.mod_skill_installer_src_varuna_diff_skill_installer 'calls'
+  project_varuna.core_app.comp_diff.mod_alignment_src_varuna_diff_alignment -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
+  project_varuna.core_app.comp_diff.mod_alignment_src_varuna_diff_alignment -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
+  project_varuna.core_app.comp_diff.mod_alignment_src_varuna_diff_alignment -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
+  project_varuna.core_app.comp_diff.mod_alignment_src_varuna_diff_alignment -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
+  project_varuna.core_app.comp_diff.mod_alignment_src_varuna_diff_alignment -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'calls'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_diff.mod_alignment_src_varuna_diff_alignment 'imports'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_diff.mod_git_loader_src_varuna_diff_git_loader 'imports'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_graph.mod_builder_src_varuna_graph_builder 'imports'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_diff.mod_alignment_src_varuna_diff_alignment 'references_constant'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_diff.mod_git_loader_src_varuna_diff_git_loader 'references_constant'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_graph.mod_builder_src_varuna_graph_builder 'references_constant'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_graph.mod_builder_src_varuna_graph_builder 'calls'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'calls'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_diff.mod_git_loader_src_varuna_diff_git_loader 'calls'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_diff.mod_alignment_src_varuna_diff_alignment 'calls'
+  project_varuna.core_app.comp_diff.mod_engine_src_varuna_diff_engine -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'calls'
+  project_varuna.core_app.comp_diff.mod_git_loader_src_varuna_diff_git_loader -> project_varuna.core_app.comp_extractors.mod_registry_src_varuna_extractors_registry 'imports'
+  project_varuna.core_app.comp_diff.mod_git_loader_src_varuna_diff_git_loader -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
+  project_varuna.core_app.comp_diff.mod_git_loader_src_varuna_diff_git_loader -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
+  project_varuna.core_app.comp_diff.mod_git_loader_src_varuna_diff_git_loader -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'calls'
+  project_varuna.core_app.comp_diff.mod_goal_evaluator_src_varuna_diff_goal_evaluator -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
+  project_varuna.core_app.comp_diff.mod_goal_evaluator_src_varuna_diff_goal_evaluator -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
+  project_varuna.core_app.comp_diff.mod_goal_evaluator_src_varuna_diff_goal_evaluator -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
+  project_varuna.core_app.comp_diff.mod_goal_evaluator_src_varuna_diff_goal_evaluator -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
+  project_varuna.core_app.comp_diff.mod_goal_evaluator_src_varuna_diff_goal_evaluator -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'calls'
+  project_varuna.core_app.comp_diff.mod_personas_src_varuna_diff_personas -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
+  project_varuna.core_app.comp_diff.mod_personas_src_varuna_diff_personas -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
+  project_varuna.core_app.comp_diff.mod_personas_src_varuna_diff_personas -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
+  project_varuna.core_app.comp_diff.mod_personas_src_varuna_diff_personas -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
+  project_varuna.core_app.comp_diff.mod_personas_src_varuna_diff_personas -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'calls'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter 'imports'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_diff_report_emitter_src_varuna_emitters_diff_report_emitter 'imports'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter 'imports'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_likec4_emitter_src_varuna_emitters_likec4_emitter 'imports'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_report_emitter_src_varuna_emitters_report_emitter 'imports'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_structurizr_emitter_src_varuna_emitters_structurizr_emitter 'imports'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'imports'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_diff_report_emitter_src_varuna_emitters_diff_report_emitter 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_likec4_emitter_src_varuna_emitters_likec4_emitter 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_report_emitter_src_varuna_emitters_report_emitter 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_structurizr_emitter_src_varuna_emitters_structurizr_emitter 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_emitters_src_varuna_emitters -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter -> project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter 'imports'
+  project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'imports'
+  project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
+  project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter -> project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter -> project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter 'calls'
+  project_varuna.core_app.comp_emitters.mod_diff_html_emitter_src_varuna_emitters_diff_html_emitter -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'calls'
+  project_varuna.core_app.comp_emitters.mod_diff_report_emitter_src_varuna_emitters_diff_report_emitter -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
+  project_varuna.core_app.comp_emitters.mod_diff_report_emitter_src_varuna_emitters_diff_report_emitter -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'imports'
+  project_varuna.core_app.comp_emitters.mod_diff_visual_emitter_src_varuna_emitters_diff_visual_emitter -> project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout 'references_constant'
   project_varuna.core_app.comp_emitters.mod_likec4_emitter_src_varuna_emitters_likec4_emitter -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
   project_varuna.core_app.comp_emitters.mod_likec4_emitter_src_varuna_emitters_likec4_emitter -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
   project_varuna.core_app.comp_emitters.mod_report_emitter_src_varuna_emitters_report_emitter -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
   project_varuna.core_app.comp_emitters.mod_report_emitter_src_varuna_emitters_report_emitter -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_structurizr_emitter_src_varuna_emitters_structurizr_emitter -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
+  project_varuna.core_app.comp_emitters.mod_structurizr_emitter_src_varuna_emitters_structurizr_emitter -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
+  project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
+  project_varuna.core_app.comp_emitters.mod_visual_layout_src_varuna_emitters_visual_layout -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
   project_varuna.core_app.comp_enrichment.mod_heuristic_namer_src_varuna_enrichment_heuristic_namer -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
   project_varuna.core_app.comp_enrichment.mod_heuristic_namer_src_varuna_enrichment_heuristic_namer -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
   project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent -> project_varuna.core_app.comp_enrichment.mod_heuristic_namer_src_varuna_enrichment_heuristic_namer 'imports'
+  project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'imports'
   project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
   project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent -> project_varuna.core_app.comp_enrichment.mod_heuristic_namer_src_varuna_enrichment_heuristic_namer 'references_constant'
+  project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'references_constant'
   project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
   project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent -> project_varuna.core_app.comp_enrichment.mod_heuristic_namer_src_varuna_enrichment_heuristic_namer 'calls'
+  project_varuna.core_app.comp_enrichment.mod_llm_agent_src_varuna_enrichment_llm_agent -> project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema 'calls'
   project_varuna.core_app.comp_extractors.mod_base_src_varuna_extractors_base -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
   project_varuna.core_app.comp_extractors.mod_base_src_varuna_extractors_base -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
   project_varuna.core_app.comp_extractors.mod_infra_scanner_src_varuna_extractors_infra_scanner -> project_varuna.core_app.comp_extractors.mod_base_src_varuna_extractors_base 'imports'
@@ -285,6 +450,8 @@ model {
   project_varuna.core_app.comp_graph.mod_drift_src_varuna_graph_drift -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
   project_varuna.core_app.comp_graph.mod_drift_src_varuna_graph_drift -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
   project_varuna.core_app.comp_graph.mod_drift_src_varuna_graph_drift -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'calls'
+  project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'imports'
+  project_varuna.core_app.comp_models.mod_diff_schema_src_varuna_models_diff_schema -> project_varuna.core_app.comp_models.mod_graph_schema_src_varuna_models_graph_schema 'references_constant'
 }
 
 views {
@@ -312,32 +479,37 @@ views {
   }
 
   view c4_comp_cli of project_varuna.core_app.comp_cli {
-    title 'C4 - Code Modules: CLI Pipeline Orchestrator'
-    include *
-  }
-
-  view c4_comp_extractors of project_varuna.core_app.comp_extractors {
-    title 'C4 - Code Modules: AST and Spec Extractors'
-    include *
-  }
-
-  view c4_comp_graph of project_varuna.core_app.comp_graph {
-    title 'C4 - Code Modules: Graph Analytics Engine'
+    title 'C4 - Code Modules: CLI & Orchestration Entrypoint'
     include *
   }
 
   view c4_comp_emitters of project_varuna.core_app.comp_emitters {
-    title 'C4 - Code Modules: Architecture Report Emitter'
+    title 'C4 - Code Modules: LikeC4 & Report Emitters'
+    include *
+  }
+
+  view c4_comp_extractors of project_varuna.core_app.comp_extractors {
+    title 'C4 - Code Modules: AST & Spec Extractors'
+    include *
+  }
+
+  view c4_comp_diff of project_varuna.core_app.comp_diff {
+    title 'C4 - Code Modules: Changeset Diff & Alignment Engine'
+    include *
+  }
+
+  view c4_comp_graph of project_varuna.core_app.comp_graph {
+    title 'C4 - Code Modules: Network Science & Graph Engine'
     include *
   }
 
   view c4_comp_enrichment of project_varuna.core_app.comp_enrichment {
-    title 'C4 - Code Modules: Semantic Component Enricher'
+    title 'C4 - Code Modules: Semantic Enrichment & Naming'
     include *
   }
 
   view c4_comp_models of project_varuna.core_app.comp_models {
-    title 'C4 - Code Modules: Core Domain Models'
+    title 'C4 - Code Modules: Core Graph Schema & Models'
     include *
   }
 }

@@ -34,6 +34,7 @@ KNOWN_DOMAIN_LABELS: dict[str, str] = {
     "graph": "Network Science & Graph Engine",
     "enrichment": "Semantic Enrichment & Naming",
     "emitters": "LikeC4 & Report Emitters",
+    "diff": "Changeset Diff & Alignment Engine",
     "models": "Core Graph Schema & Models",
     "cli": "CLI & Orchestration Entrypoint",
     "controllers": "HTTP API Controllers",

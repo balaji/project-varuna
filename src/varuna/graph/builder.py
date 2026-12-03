@@ -27,6 +27,37 @@ from varuna.models.graph_schema import (
 
 logger = logging.getLogger(__name__)
 
+GENERIC_METHOD_NAMES: set[str] = {
+    "get",
+    "set",
+    "load",
+    "save",
+    "run",
+    "validate",
+    "to_dict",
+    "items",
+    "values",
+    "keys",
+    "append",
+    "update",
+    "pop",
+    "clear",
+    "copy",
+    "add",
+    "remove",
+    "close",
+    "read",
+    "write",
+    "open",
+    "split",
+    "strip",
+    "replace",
+    "format",
+    "model_validate",
+    "model_dump",
+}
+SELF_RECEIVER_TOKENS: set[str] = {"self", "cls", "this", "super"}
+
 
 class GraphBuilder:
     """Constructs a weighted NetworkX DiGraph from extracted repository facts and runs network science analysis."""
@@ -41,6 +72,7 @@ class GraphBuilder:
         self.openapi_path = openapi_path
         self.include_tests = include_tests
         self.registry = ExtractorRegistry(include_tests=include_tests)
+        self._active_nodes_cache: dict[str, CodeNode] = {}
 
     def build(
         self,
@@ -139,9 +171,11 @@ class GraphBuilder:
         nodes: dict[str, CodeNode],
         external_boundaries: dict[str, ExternalBoundary],
     ) -> list[DependencyEdge]:
+        self._active_nodes_cache = nodes
         suffix_to_id: dict[str, str] = {}
         symbol_to_ids: dict[str, list[str]] = {}
         stem_to_id: dict[str, str] = {}
+        target_receiver_aliases: dict[str, set[str]] = {}
 
         sorted_nodes = sorted(
             nodes.items(),
@@ -155,6 +189,10 @@ class GraphBuilder:
                 suffix_to_id[suffix] = node_id
             stem_to_id[node.name.lower()] = node_id
 
+            aliases: set[str] = {node.name, node.name.lower()}
+            for cls_name in node.classes:
+                aliases.add(cls_name)
+                aliases.add(self._camel_to_snake_simple(cls_name))
             for sym in node.exported_symbols:
                 if sym.startswith("_"):
                     continue
@@ -162,6 +200,8 @@ class GraphBuilder:
                 if "::" in sym:
                     short_sym = sym.split("::")[-1]
                     symbol_to_ids.setdefault(short_sym, []).append(node_id)
+                    aliases.add(short_sym)
+            target_receiver_aliases[node_id] = aliases
 
         pair_edges: dict[tuple[str, str, EdgeKind], DependencyEdge] = {}
 
@@ -187,6 +227,7 @@ class GraphBuilder:
 
         for src_id, node in nodes.items():
             imported_targets: set[str] = set()
+            explicitly_imported_syms: set[str] = set(node.referenced_constants)
 
             for raw_imp in node.raw_imports:
                 target_id = self._resolve_import_string(src_id, node, raw_imp, suffix_to_id)
@@ -209,6 +250,17 @@ class GraphBuilder:
                         imported_targets.add(resolved_rb)
                         add_edge(src_id, resolved_rb, EdgeKind.REFERENCES_CONSTANT, const_sym)
 
+            # Resolve Dependency Injection targets (`Depends(Foo)` / `@Inject(Foo)`) into CALLS edges
+            for di_sym in node.di_dependencies:
+                short_di = di_sym.split(".")[-1]
+                di_candidates = symbol_to_ids.get(short_di, [])
+                matched_di = [tid for tid in di_candidates if tid in imported_targets]
+                if not matched_di and len(di_candidates) == 1:
+                    matched_di = di_candidates
+                for target_id in matched_di:
+                    imported_targets.add(target_id)
+                    add_edge(src_id, target_id, EdgeKind.CALLS, di_sym)
+
             for parent_sym in node.mixins_and_parents:
                 clean_parent = parent_sym.split(".")[-1].split("::")[-1]
                 for target_id in symbol_to_ids.get(clean_parent, []):
@@ -222,16 +274,57 @@ class GraphBuilder:
                         add_edge(src_id, stem_to_id[candidate], EdgeKind.ASSOCIATION, assoc)
                         break
 
+            # Scoped Call Edge Disambiguation
             for called in node.called_symbols:
                 short_call = called.split(".")[-1]
-                if short_call.startswith("_"):
+                if not short_call or short_call.startswith("_"):
                     continue
-                if short_call in symbol_to_ids:
-                    for target_id in symbol_to_ids[short_call]:
-                        if target_id in imported_targets or (
-                            node.language == Language.RUBY and called[0].isupper()
-                        ):
+                all_sym_targets = symbol_to_ids.get(short_call, [])
+                if not all_sym_targets:
+                    continue
+
+                if node.language == Language.RUBY and called[0].isupper():
+                    for target_id in all_sym_targets:
+                        add_edge(src_id, target_id, EdgeKind.CALLS, called)
+                    continue
+
+                candidate_targets = [tid for tid in all_sym_targets if tid in imported_targets]
+                if not candidate_targets:
+                    continue
+
+                is_generic = short_call in GENERIC_METHOD_NAMES
+                if "." in called:
+                    recv_part = called.rsplit(".", 1)[0]
+                    recv_tokens = [
+                        re.sub(r"\(.*\)$", "", tok).strip()
+                        for tok in recv_part.split(".")
+                        if tok.strip()
+                    ]
+                    recv_tokens = [t for t in recv_tokens if t and t not in SELF_RECEIVER_TOKENS]
+
+                    receiver_matched = [
+                        tid
+                        for tid in candidate_targets
+                        if any(
+                            tok in target_receiver_aliases.get(tid, set()) for tok in recv_tokens
+                        )
+                    ]
+                    if receiver_matched:
+                        for target_id in receiver_matched:
                             add_edge(src_id, target_id, EdgeKind.CALLS, called)
+                    elif not is_generic and len(candidate_targets) == 1:
+                        add_edge(src_id, candidate_targets[0], EdgeKind.CALLS, called)
+                else:
+                    # Unqualified bare call `foo()`
+                    if not is_generic:
+                        if len(candidate_targets) == 1:
+                            add_edge(src_id, candidate_targets[0], EdgeKind.CALLS, called)
+                        else:
+                            for target_id in candidate_targets:
+                                if short_call in explicitly_imported_syms:
+                                    add_edge(src_id, target_id, EdgeKind.CALLS, called)
+                    elif short_call in explicitly_imported_syms and len(candidate_targets) == 1:
+                        add_edge(src_id, candidate_targets[0], EdgeKind.CALLS, called)
 
         return list(pair_edges.values())
 
@@ -277,9 +370,19 @@ class GraphBuilder:
             return suffix_to_id[dotted_imp]
 
         if "." in dotted_imp:
-            parent_dotted = ".".join(dotted_imp.split(".")[:-1])
+            parts = dotted_imp.split(".")
+            parent_dotted = ".".join(parts[:-1])
             if parent_dotted in suffix_to_id:
                 return suffix_to_id[parent_dotted]
+            sym_tail = parts[-1]
+            for nid, candidate_node in self._active_nodes_cache.items():
+                if sym_tail in candidate_node.exported_symbols and nid.endswith(
+                    tuple(f"{parent_dotted}.{candidate_node.name}" for _ in (1,))
+                ):
+                    return nid
+            for nid, candidate_node in self._active_nodes_cache.items():
+                if sym_tail in candidate_node.exported_symbols and f".{parts[-2]}." in f".{nid}.":
+                    return nid
 
         return None
 
@@ -305,6 +408,10 @@ class GraphBuilder:
                 )
             if src_id not in external_boundaries[b_id].referenced_by_modules:
                 external_boundaries[b_id].referenced_by_modules.append(src_id)
+
+    @staticmethod
+    def _camel_to_snake_simple(name: str) -> str:
+        return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
 
     @staticmethod
     def _camel_to_snake_dotted(const_str: str) -> str:

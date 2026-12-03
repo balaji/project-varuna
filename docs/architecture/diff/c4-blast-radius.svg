@@ -1,0 +1,365 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1436 2316" width="1436" height="2316" style="font-family: 'Segoe UI', Inter, -apple-system, Arial, sans-serif; background: #F8FAFC;">
+  <defs>
+    <filter id="cardShadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arr_059669" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr_64748b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr_94a3b8" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arr_a21caf" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#A21CAF"/>
+    </marker>
+    <marker id="arr_dc2626" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1436" height="2316" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1436" height="88" fill="#0F172A"/>
+  <text x="28" y="34" fill="#F8FAFC" font-size="20" font-weight="700">C4 Changeset Blast Radius — project-varuna</text>
+  <text x="28" y="58" fill="#94A3B8" font-size="13">Changeset: HEAD -&gt; WORKING TREE · 1-Hop Blast Radius (Changed + Direct Callers/Callees)</text>
+  <text x="28" y="77" fill="#CBD5E1" font-size="12">Scope: 1-Hop Blast Radius (Changed + Direct Callers/Callees)  |  Fitness Gate: PASS (100/100)  |  Active 0-Hop: 18  |  Mechanical Hidden: 1</text>
+  <rect x="1208" y="20" width="200" height="46" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+  <text x="1308" y="41" text-anchor="middle" fill="#059669" font-size="14" font-weight="800">ALIGNED</text>
+  <text x="1308" y="58" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">Deterministic: 100/100</text>
+  <rect x="0" y="88" width="1436" height="36" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="28" y="99" width="14" height="14" rx="3" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+  <text x="49" y="111" fill="#334155" font-size="12" font-weight="600">+ Added</text>
+  <rect x="129" y="99" width="14" height="14" rx="3" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+  <text x="150" y="111" fill="#334155" font-size="12" font-weight="600">~ Modified</text>
+  <rect x="251" y="99" width="14" height="14" rx="3" fill="#FDF4FF" stroke="#C026D3" stroke-width="2"/>
+  <text x="272" y="111" fill="#334155" font-size="12" font-weight="600">Contract Δ</text>
+  <rect x="373" y="99" width="14" height="14" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="394" y="111" fill="#334155" font-size="12" font-weight="600">- Removed</text>
+  <rect x="488" y="99" width="14" height="14" rx="3" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="509" y="111" fill="#334155" font-size="12" font-weight="600">1-Hop Neighbor</text>
+  <rect x="638" y="99" width="14" height="14" rx="3" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="659" y="111" fill="#334155" font-size="12" font-weight="600">! Cycle / Violation</text>
+  <g class="v-swimlane" data-entity-id="comp_varuna" data-entity-kind="component">
+    <rect x="428.0" y="158.0" width="580.0" height="198.0" rx="12" fill="#FEFCE8" stroke="#FCD34D" stroke-width="1.8" stroke-dasharray="6,4"/>
+  </g>
+  <g class="v-swimlane" data-entity-id="comp_diff" data-entity-kind="component">
+    <rect x="70.0" y="408.0" width="1296.0" height="326.0" rx="12" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.8" stroke-dasharray="6,4"/>
+  </g>
+  <g class="v-swimlane" data-entity-id="comp_emitters" data-entity-kind="component">
+    <rect x="70.0" y="786.0" width="1296.0" height="326.0" rx="12" fill="#FEFCE8" stroke="#FCD34D" stroke-width="1.8" stroke-dasharray="6,4"/>
+  </g>
+  <g class="v-swimlane" data-entity-id="comp_enrichment" data-entity-kind="component">
+    <rect x="371.6" y="1164.0" width="692.8" height="198.0" rx="12" fill="#FEFCE8" stroke="#FCD34D" stroke-width="1.8" stroke-dasharray="6,4"/>
+  </g>
+  <g class="v-swimlane" data-entity-id="comp_graph" data-entity-kind="component">
+    <rect x="70.0" y="1414.0" width="1296.0" height="198.0" rx="12" fill="#FEFCE8" stroke="#FCD34D" stroke-width="1.8" stroke-dasharray="6,4"/>
+  </g>
+  <g class="v-swimlane" data-entity-id="comp_extractors" data-entity-kind="component">
+    <rect x="70.0" y="1664.0" width="1296.0" height="326.0" rx="12" fill="#FEFCE8" stroke="#FCD34D" stroke-width="1.8" stroke-dasharray="6,4"/>
+  </g>
+  <g class="v-swimlane" data-entity-id="comp_models" data-entity-kind="component">
+    <rect x="388.0" y="2042.0" width="660.0" height="198.0" rx="12" fill="#FEFCE8" stroke="#FCD34D" stroke-width="1.8" stroke-dasharray="6,4"/>
+  </g>
+  <path d="M 692.6 312.0 C 692.6 387.0, 574.2 387.0, 574.2 462.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 743.4 312.0 C 743.4 387.0, 861.8 387.0, 861.8 462.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 781.8 312.0 C 781.8 387.0, 1156.7 387.0, 1156.7 462.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 692.6 312.0 C 873.0 389.8, 873.0 512.2, 574.2 590.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 743.4 312.0 C 873.0 389.8, 873.0 512.2, 861.8 590.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 781.8 312.0 C 781.8 640.0, 1156.7 640.0, 1156.7 968.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 781.8 312.0 C 781.8 576.0, 1156.7 576.0, 1156.7 840.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 654.2 312.0 C 654.2 640.0, 279.3 640.0, 279.3 968.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 692.6 312.0 C 873.0 495.7, 873.0 784.3, 574.2 968.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 654.2 312.0 C 654.2 576.0, 279.3 576.0, 279.3 840.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 692.6 312.0 C 873.0 459.8, 873.0 692.2, 574.2 840.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 743.4 312.0 C 873.0 459.8, 873.0 692.2, 861.8 840.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 743.4 312.0 C 873.0 495.7, 873.0 784.3, 861.8 968.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 718.0 312.0 C 873.0 565.7, 873.0 964.3, 718.0 1218.0" fill="none" stroke="#A21CAF" stroke-width="2.5" marker-end="url(#arr_a21caf)"/>
+  <rect x="737.3" y="599.6" width="170.0" height="19" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="822.3" y="613.1" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">Δ compile_diagram_to_po…</text>
+  <path d="M 781.8 312.0 C 781.8 890.0, 1156.7 890.0, 1156.7 1468.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 414.0 512.0 C 400.0 512.0, 400.0 512.0, 386.0 512.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 704.0 512.0 C 718.0 512.0, 718.0 512.0, 732.0 512.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 622.8 562.0 C 622.8 1015.0, 1156.7 1015.0, 1156.7 1468.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 927.7 562.0 C 927.7 1140.0, 1164.6 1140.0, 1164.6 1718.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 1340.0 1018.0 C 1404.0 1018.0, 1404.0 890.0, 1340.0 890.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 1177.0 1068.0 C 1177.0 1106.0, 259.0 1106.0, 259.0 1068.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 1177.0 1068.0 C 1177.0 1106.0, 577.0 1106.0, 577.0 1068.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 1340.0 1018.0 C 1404.0 1018.0, 1404.0 890.0, 386.0 890.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1340.0 1018.0 C 1404.0 1018.0, 1404.0 890.0, 704.0 890.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1340.0 1018.0 C 1404.0 1018.0, 1404.0 890.0, 1022.0 890.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1050.0 1018.0 C 1036.0 1018.0, 1036.0 1018.0, 1022.0 1018.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 1131.2 940.0 C 1131.2 954.0, 597.3 954.0, 597.3 968.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 1144.3 940.0 C 1144.3 954.0, 907.4 954.0, 907.4 968.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 704.0 1018.0 C 718.0 1018.0, 718.0 1018.0, 732.0 1018.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <path d="M 863.0 1896.0 C 927.0 1896.0, 927.0 1768.0, 386.0 1768.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1131.2 1818.0 C 1131.2 1832.0, 756.3 1832.0, 756.3 1846.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1169.6 1818.0 C 1169.6 1832.0, 1051.2 1832.0, 1051.2 1846.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1181.0 1896.0 C 1245.0 1896.0, 1245.0 1768.0, 386.0 1768.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1131.2 1568.0 C 1131.2 1643.0, 597.3 1643.0, 597.3 1718.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1195.0 1568.0 C 1195.0 1643.0, 1195.0 1643.0, 1195.0 1718.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1177.0 1568.0 C 1177.0 1606.0, 259.0 1606.0, 259.0 1568.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1177.0 1568.0 C 1177.0 1606.0, 577.0 1606.0, 577.0 1568.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 1050.0 1518.0 C 1036.0 1518.0, 1036.0 1518.0, 1022.0 1518.0" fill="none" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arr_94a3b8)"/>
+  <path d="M 732.0 2146.0 C 718.0 2146.0, 718.0 2146.0, 704.0 2146.0" fill="none" stroke="#059669" stroke-width="2.3" marker-end="url(#arr_059669)"/>
+  <rect x="440.0" y="166.0" width="259.0" height="24" rx="5" fill="#FEFCE8"/>
+  <text x="446.0" y="184.0" fill="#0F172A" font-size="14" font-weight="700">CLI Orchestrator (comp_varuna)</text>
+  <rect x="846.0" y="167.0" width="150.0" height="22" rx="5" fill="#FEFCE8"/>
+  <text x="990.0" y="184.0" text-anchor="end" fill="#475569" font-size="11.5" font-weight="600">Python · Typer / CLI</text>
+  <rect x="82.0" y="416.0" width="380.5" height="24" rx="5" fill="#F0FDF4"/>
+  <text x="88.0" y="434.0" fill="#0F172A" font-size="14" font-weight="700">Changeset Diff &amp; Alignment Engine (comp_diff)</text>
+  <rect x="1297.8" y="417.0" width="56.2" height="22" rx="5" fill="#F0FDF4"/>
+  <text x="1348.0" y="434.0" text-anchor="end" fill="#475569" font-size="11.5" font-weight="600">Python</text>
+  <rect x="82.0" y="794.0" width="340.0" height="24" rx="5" fill="#FEFCE8"/>
+  <text x="88.0" y="812.0" fill="#0F172A" font-size="14" font-weight="700">LikeC4 &amp; Report Emitters (comp_emitters)</text>
+  <rect x="1297.8" y="795.0" width="56.2" height="22" rx="5" fill="#FEFCE8"/>
+  <text x="1348.0" y="812.0" text-anchor="end" fill="#475569" font-size="11.5" font-weight="600">Python</text>
+  <rect x="383.6" y="1172.0" width="388.6" height="24" rx="5" fill="#FEFCE8"/>
+  <text x="389.6" y="1190.0" fill="#0F172A" font-size="14" font-weight="700">Semantic Enrichment &amp; Naming (comp_enrichment)</text>
+  <rect x="788.5" y="1173.0" width="263.9" height="22" rx="5" fill="#FEFCE8"/>
+  <text x="1046.4" y="1190.0" text-anchor="end" fill="#475569" font-size="11.5" font-weight="600">Python · +1 mechanical edit(s) hidden</text>
+  <rect x="82.0" y="1422.0" width="364.3" height="24" rx="5" fill="#FEFCE8"/>
+  <text x="88.0" y="1440.0" fill="#0F172A" font-size="14" font-weight="700">Network Science &amp; Graph Engine (comp_graph)</text>
+  <rect x="1297.8" y="1423.0" width="56.2" height="22" rx="5" fill="#FEFCE8"/>
+  <text x="1348.0" y="1440.0" text-anchor="end" fill="#475569" font-size="11.5" font-weight="600">Python</text>
+  <rect x="82.0" y="1672.0" width="331.9" height="24" rx="5" fill="#FEFCE8"/>
+  <text x="88.0" y="1690.0" fill="#0F172A" font-size="14" font-weight="700">AST &amp; Spec Extractors (comp_extractors)</text>
+  <rect x="1297.8" y="1673.0" width="56.2" height="22" rx="5" fill="#FEFCE8"/>
+  <text x="1348.0" y="1690.0" text-anchor="end" fill="#475569" font-size="11.5" font-weight="600">Python</text>
+  <rect x="400.0" y="2050.0" width="340.0" height="24" rx="5" fill="#FEFCE8"/>
+  <text x="406.0" y="2068.0" fill="#0F172A" font-size="14" font-weight="700">Core Graph Schema &amp; Models (comp_models)</text>
+  <rect x="825.7" y="2051.0" width="210.3" height="22" rx="5" fill="#FEFCE8"/>
+  <text x="1030.0" y="2068.0" text-anchor="end" fill="#475569" font-size="11.5" font-weight="600">Python · Shared Schema / Sink</text>
+  <g class="v-node" data-entity-id="src.varuna.cli" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="573.0" y="212.0" width="290.0" height="100.0" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="769.0" y="222.0" width="84" height="20" rx="5" fill="#D97706"/>
+    <text x="811.0" y="236.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">~ MODIFIED</text>
+    <text x="587.0" y="238.0" fill="#0F172A" font-size="13.5" font-weight="700">cli</text>
+    <text x="587.0" y="261.0" fill="#475569" font-size="11.5">src/varuna/cli.py (+515/-11 LOC)</text>
+    <text x="587.0" y="285.0" fill="#334155" font-size="11" font-weight="600">+3 entry, +5 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.diff.alignment" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="96.0" y="462.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="313.0" y="472.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="344.5" y="486.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="110.0" y="488.0" fill="#0F172A" font-size="13.5" font-weight="700">alignment</text>
+    <text x="110.0" y="511.0" fill="#475569" font-size="11.5">src/varuna/diff/alignment.py (+1030/-0…</text>
+    <text x="110.0" y="535.0" fill="#334155" font-size="11" font-weight="600">+14 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.diff.engine" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="414.0" y="462.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="631.0" y="472.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="662.5" y="486.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="428.0" y="488.0" fill="#0F172A" font-size="13.5" font-weight="700">engine</text>
+    <text x="428.0" y="511.0" fill="#475569" font-size="11.5">src/varuna/diff/engine.py (+1105/-0 LO…</text>
+    <text x="428.0" y="535.0" fill="#334155" font-size="11" font-weight="600">+17 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.diff.git_loader" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="732.0" y="462.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="949.0" y="472.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="980.5" y="486.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="746.0" y="488.0" fill="#0F172A" font-size="13.5" font-weight="700">git_loader</text>
+    <text x="746.0" y="511.0" fill="#475569" font-size="11.5">src/varuna/diff/git_loader.py (+518/-0…</text>
+    <text x="746.0" y="535.0" fill="#334155" font-size="11" font-weight="600">+1 cls, +13 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.diff.goal_evaluator" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="1050.0" y="462.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="1267.0" y="472.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="1298.5" y="486.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="1064.0" y="488.0" fill="#0F172A" font-size="13.5" font-weight="700">goal_evaluator</text>
+    <text x="1064.0" y="511.0" fill="#475569" font-size="11.5">src/varuna/diff/goal_evaluator.py (+59…</text>
+    <text x="1064.0" y="535.0" fill="#334155" font-size="11" font-weight="600">+10 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.diff.skill_installer" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="414.0" y="590.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="631.0" y="600.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="662.5" y="614.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="428.0" y="616.0" fill="#0F172A" font-size="13.5" font-weight="700">skill_installer</text>
+    <text x="428.0" y="639.0" fill="#475569" font-size="11.5">src/varuna/diff/skill_installer.py (+1…</text>
+    <text x="428.0" y="663.0" fill="#334155" font-size="11" font-weight="600">+2 cls, +2 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.diff.views" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="732.0" y="590.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="949.0" y="600.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="980.5" y="614.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="746.0" y="616.0" fill="#0F172A" font-size="13.5" font-weight="700">views</text>
+    <text x="746.0" y="639.0" fill="#475569" font-size="11.5">src/varuna/diff/views.py (+1530/-0 LOC)</text>
+    <text x="746.0" y="663.0" fill="#334155" font-size="11" font-weight="600">+22 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.emitters.likec4_emitter" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="96.0" y="840.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="278.0" y="850.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="327.0" y="864.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="110.0" y="866.0" fill="#0F172A" font-size="13.5" font-weight="700">likec4_emitter</text>
+    <text x="110.0" y="889.0" fill="#475569" font-size="11.5">src/varuna/emitters/likec4_emitter.py…</text>
+    <text x="110.0" y="913.0" fill="#334155" font-size="11" font-weight="600">Generates valid, hierarchical LikeC4 D…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.emitters.report_emitter" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="414.0" y="840.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="596.0" y="850.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="645.0" y="864.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="428.0" y="866.0" fill="#0F172A" font-size="13.5" font-weight="700">report_emitter</text>
+    <text x="428.0" y="889.0" fill="#475569" font-size="11.5">src/varuna/emitters/report_emitter.py…</text>
+    <text x="428.0" y="913.0" fill="#334155" font-size="11" font-weight="600">Generates a Markdown Architecture &amp; Mo…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.emitters.structurizr_emitter" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="732.0" y="840.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="914.0" y="850.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="963.0" y="864.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="746.0" y="866.0" fill="#0F172A" font-size="13.5" font-weight="700">structurizr_emitter</text>
+    <text x="746.0" y="889.0" fill="#475569" font-size="11.5">src/varuna/emitters/structurizr_emitte…</text>
+    <text x="746.0" y="913.0" fill="#334155" font-size="11" font-weight="600">Generates valid, hierarchical Structur…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.emitters.diff_html_emitter" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="1050.0" y="840.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="1267.0" y="850.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="1298.5" y="864.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="1064.0" y="866.0" fill="#0F172A" font-size="13.5" font-weight="700">diff_html_emitter</text>
+    <text x="1064.0" y="889.0" fill="#475569" font-size="11.5">src/varuna/emitters/diff_html_emitter.…</text>
+    <text x="1064.0" y="913.0" fill="#334155" font-size="11" font-weight="600">+7 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.emitters.diff_report_emitter" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="96.0" y="968.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="313.0" y="978.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="344.5" y="992.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="110.0" y="994.0" fill="#0F172A" font-size="13.5" font-weight="700">diff_report_emitter</text>
+    <text x="110.0" y="1017.0" fill="#475569" font-size="11.5">src/varuna/emitters/diff_report_emitte…</text>
+    <text x="110.0" y="1041.0" fill="#334155" font-size="11" font-weight="600">+10 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.emitters.diff_visual_emitter" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="414.0" y="968.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="631.0" y="978.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="662.5" y="992.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="428.0" y="994.0" fill="#0F172A" font-size="13.5" font-weight="700">diff_visual_emitter</text>
+    <text x="428.0" y="1017.0" fill="#475569" font-size="11.5">src/varuna/emitters/diff_visual_emitte…</text>
+    <text x="428.0" y="1041.0" fill="#334155" font-size="11" font-weight="600">+32 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.emitters.visual_layout" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="732.0" y="968.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="949.0" y="978.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="980.5" y="992.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="746.0" y="994.0" fill="#0F172A" font-size="13.5" font-weight="700">visual_layout</text>
+    <text x="746.0" y="1017.0" fill="#475569" font-size="11.5">src/varuna/emitters/visual_layout.py (…</text>
+    <text x="746.0" y="1041.0" fill="#334155" font-size="11" font-weight="600">+14 cls, +18 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.emitters" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="1050.0" y="968.0" width="290.0" height="100.0" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="1246.0" y="978.0" width="84" height="20" rx="5" fill="#D97706"/>
+    <text x="1288.0" y="992.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">~ MODIFIED</text>
+    <text x="1064.0" y="994.0" fill="#0F172A" font-size="13.5" font-weight="700">emitters</text>
+    <text x="1064.0" y="1017.0" fill="#475569" font-size="11.5">src/varuna/emitters/__init__.py (+47/-…</text>
+    <text x="1064.0" y="1041.0" fill="#334155" font-size="11" font-weight="600">LikeC4 DSL, Structurizr DSL, V2 visual…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.enrichment.llm_agent" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="573.0" y="1218.0" width="290.0" height="100.0" rx="10" fill="#FDF4FF" stroke="#C026D3" stroke-width="2.6" filter="url(#cardShadow)"/>
+    <rect x="769.0" y="1228.0" width="84" height="20" rx="5" fill="#A21CAF"/>
+    <text x="811.0" y="1242.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">CONTRACT Δ</text>
+    <text x="587.0" y="1244.0" fill="#0F172A" font-size="13.5" font-weight="700">llm_agent</text>
+    <text x="587.0" y="1267.0" fill="#475569" font-size="11.5">src/varuna/enrichment/llm_agent.py (+3…</text>
+    <text x="587.0" y="1291.0" fill="#334155" font-size="11" font-weight="600">Contract Δ: compile_diagram_to_policy,…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.graph.centrality" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="96.0" y="1468.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="278.0" y="1478.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="327.0" y="1492.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="110.0" y="1494.0" fill="#0F172A" font-size="13.5" font-weight="700">centrality</text>
+    <text x="110.0" y="1517.0" fill="#475569" font-size="11.5">src/varuna/graph/centrality.py (123 LO…</text>
+    <text x="110.0" y="1541.0" fill="#334155" font-size="11" font-weight="600">Network science centrality metrics, to…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.graph.clustering" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="414.0" y="1468.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="596.0" y="1478.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="645.0" y="1492.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="428.0" y="1494.0" fill="#0F172A" font-size="13.5" font-weight="700">clustering</text>
+    <text x="428.0" y="1517.0" fill="#475569" font-size="11.5">src/varuna/graph/clustering.py (300 LO…</text>
+    <text x="428.0" y="1541.0" fill="#334155" font-size="11" font-weight="600">Louvain community detection engine for…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.graph.drift" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="732.0" y="1468.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="914.0" y="1478.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="963.0" y="1492.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="746.0" y="1494.0" fill="#0F172A" font-size="13.5" font-weight="700">drift</text>
+    <text x="746.0" y="1517.0" fill="#475569" font-size="11.5">src/varuna/graph/drift.py (123 LOC · i…</text>
+    <text x="746.0" y="1541.0" fill="#334155" font-size="11" font-weight="600">Architecture Drift Analyzer: compares…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.graph.builder" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="1050.0" y="1468.0" width="290.0" height="100.0" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="1246.0" y="1478.0" width="84" height="20" rx="5" fill="#D97706"/>
+    <text x="1288.0" y="1492.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">~ MODIFIED</text>
+    <text x="1064.0" y="1494.0" fill="#0F172A" font-size="13.5" font-weight="700">builder</text>
+    <text x="1064.0" y="1517.0" fill="#475569" font-size="11.5">src/varuna/graph/builder.py (+114/-7 L…</text>
+    <text x="1064.0" y="1541.0" fill="#334155" font-size="11" font-weight="600">+1 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.extractors.base" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="96.0" y="1718.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="278.0" y="1728.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="327.0" y="1742.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="110.0" y="1744.0" fill="#0F172A" font-size="13.5" font-weight="700">base</text>
+    <text x="110.0" y="1767.0" fill="#475569" font-size="11.5">src/varuna/extractors/base.py (88 LOC…</text>
+    <text x="110.0" y="1791.0" fill="#334155" font-size="11" font-weight="600">Base Tree-sitter AST extractor interfa…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.extractors.infra_scanner" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="414.0" y="1718.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="596.0" y="1728.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="645.0" y="1742.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="428.0" y="1744.0" fill="#0F172A" font-size="13.5" font-weight="700">infra_scanner</text>
+    <text x="428.0" y="1767.0" fill="#475569" font-size="11.5">src/varuna/extractors/infra_scanner.py…</text>
+    <text x="428.0" y="1791.0" fill="#334155" font-size="11" font-weight="600">Scans infrastructure files and depende…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.extractors.openapi_parser" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="732.0" y="1718.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="914.0" y="1728.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="963.0" y="1742.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="746.0" y="1744.0" fill="#0F172A" font-size="13.5" font-weight="700">openapi_parser</text>
+    <text x="746.0" y="1767.0" fill="#475569" font-size="11.5">src/varuna/extractors/openapi_parser.p…</text>
+    <text x="746.0" y="1791.0" fill="#334155" font-size="11" font-weight="600">Optional OpenAPI 3.x / Swagger 2.0 par…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.extractors.registry" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="1050.0" y="1718.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="1232.0" y="1728.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="1281.0" y="1742.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="1064.0" y="1744.0" fill="#0F172A" font-size="13.5" font-weight="700">registry</text>
+    <text x="1064.0" y="1767.0" fill="#475569" font-size="11.5">src/varuna/extractors/registry.py (148…</text>
+    <text x="1064.0" y="1791.0" fill="#334155" font-size="11" font-weight="600">Unified Extractor Registry that coordi…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.extractors.ruby_extractor" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="255.0" y="1846.0" width="290.0" height="100.0" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.8" filter="url(#cardShadow)"/>
+    <rect x="437.0" y="1856.0" width="98" height="20" rx="5" fill="#2563EB"/>
+    <text x="486.0" y="1870.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">1-HOP CALLER</text>
+    <text x="269.0" y="1872.0" fill="#0F172A" font-size="13.5" font-weight="700">ruby_extractor</text>
+    <text x="269.0" y="1895.0" fill="#475569" font-size="11.5">src/varuna/extractors/ruby_extractor.p…</text>
+    <text x="269.0" y="1919.0" fill="#334155" font-size="11" font-weight="600">Tree-sitter AST extractor for Ruby/Rai…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.extractors.python_extractor" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="573.0" y="1846.0" width="290.0" height="100.0" rx="10" fill="#FDF4FF" stroke="#C026D3" stroke-width="2.6" filter="url(#cardShadow)"/>
+    <rect x="769.0" y="1856.0" width="84" height="20" rx="5" fill="#A21CAF"/>
+    <text x="811.0" y="1870.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">CONTRACT Δ</text>
+    <text x="587.0" y="1872.0" fill="#0F172A" font-size="13.5" font-weight="700">python_extractor</text>
+    <text x="587.0" y="1895.0" fill="#475569" font-size="11.5">src/varuna/extractors/python_extractor…</text>
+    <text x="587.0" y="1919.0" fill="#334155" font-size="11" font-weight="600">Contract Δ: in_type_checking, +6 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.extractors.ts_extractor" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="891.0" y="1846.0" width="290.0" height="100.0" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="1087.0" y="1856.0" width="84" height="20" rx="5" fill="#D97706"/>
+    <text x="1129.0" y="1870.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">~ MODIFIED</text>
+    <text x="905.0" y="1872.0" fill="#0F172A" font-size="13.5" font-weight="700">ts_extractor</text>
+    <text x="905.0" y="1895.0" fill="#475569" font-size="11.5">src/varuna/extractors/ts_extractor.py…</text>
+    <text x="905.0" y="1919.0" fill="#334155" font-size="11" font-weight="600">+8 fn</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.models.graph_schema" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="414.0" y="2096.0" width="290.0" height="100.0" rx="10" fill="#FDF4FF" stroke="#C026D3" stroke-width="2.6" filter="url(#cardShadow)"/>
+    <rect x="610.0" y="2106.0" width="84" height="20" rx="5" fill="#A21CAF"/>
+    <text x="652.0" y="2120.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">CONTRACT Δ</text>
+    <text x="428.0" y="2122.0" fill="#0F172A" font-size="13.5" font-weight="700">graph_schema</text>
+    <text x="428.0" y="2145.0" fill="#475569" font-size="11.5">src/varuna/models/graph_schema.py (+5/…</text>
+    <text x="428.0" y="2169.0" fill="#334155" font-size="11" font-weight="600">Bundled sink (in=22) · Contract Δ: Cod…</text>
+  </g>
+  <g class="v-node" data-entity-id="src.varuna.models.diff_schema" data-entity-kind="module" style="cursor: pointer;">
+    <rect x="732.0" y="2096.0" width="290.0" height="100.0" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5" filter="url(#cardShadow)"/>
+    <rect x="949.0" y="2106.0" width="63" height="20" rx="5" fill="#059669"/>
+    <text x="980.5" y="2120.0" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">+ ADDED</text>
+    <text x="746.0" y="2122.0" fill="#0F172A" font-size="13.5" font-weight="700">diff_schema</text>
+    <text x="746.0" y="2145.0" fill="#475569" font-size="11.5">src/varuna/models/diff_schema.py (+471…</text>
+    <text x="746.0" y="2169.0" fill="#334155" font-size="11" font-weight="600">Bundled sink (in=11) · +39 cls</text>
+  </g>
+</svg>
