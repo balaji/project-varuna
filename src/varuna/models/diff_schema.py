@@ -308,6 +308,24 @@ class AlignmentReport(BaseModel):
     louvain_advisory_smells: list[str] = Field(default_factory=list)
     ledger: list[AlignmentScoreItem] = Field(default_factory=list)
 
+    def breaches(self, threshold: FailOnThreshold) -> bool:
+        """Whether this report should fail a CI run gated with `--fail-on threshold`.
+
+        The fitness gate is checked as well as the score verdict: a gate rule such as a
+        new module cycle forces CRITICAL_VIOLATION even when the score stays ALIGNED.
+        """
+        if threshold == FailOnThreshold.DEVIATED:
+            return (
+                self.verdict == AlignmentVerdict.DEVIATED
+                or self.fitness_gate == FitnessGateStatus.CRITICAL_VIOLATION
+            )
+        if threshold == FailOnThreshold.DRIFTING:
+            return (
+                self.verdict in (AlignmentVerdict.DRIFTING, AlignmentVerdict.DEVIATED)
+                or self.fitness_gate != FitnessGateStatus.PASS
+            )
+        return False
+
 
 # --- Behavioral Goal Discovery & Verification ---
 

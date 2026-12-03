@@ -13,8 +13,9 @@ from varuna.extractors.registry import ExtractorRegistry
 from varuna.graph.centrality import analyze_centrality_and_topology
 from varuna.graph.clustering import discover_c3_components
 from varuna.graph.drift import analyze_architecture_drift
+from varuna.graph.edge_collector import EdgeCollector as _EdgeCollector
+from varuna.graph.edge_collector import SymbolIndex as _SymbolIndex
 from varuna.models.graph_schema import (
-    EDGE_BASE_WEIGHTS,
     C3Component,
     CodeNode,
     DependencyEdge,
@@ -172,11 +173,24 @@ class GraphBuilder:
         external_boundaries: dict[str, ExternalBoundary],
     ) -> list[DependencyEdge]:
         self._active_nodes_cache = nodes
-        suffix_to_id: dict[str, str] = {}
-        symbol_to_ids: dict[str, list[str]] = {}
-        stem_to_id: dict[str, str] = {}
-        target_receiver_aliases: dict[str, set[str]] = {}
+        index = self._build_symbol_index(nodes)
+        collector = _EdgeCollector(nodes)
 
+        for src_id, node in nodes.items():
+            imported_targets = self._resolve_import_edges(
+                src_id, node, index, collector, external_boundaries
+            )
+            self._resolve_constant_edges(src_id, node, index, collector, imported_targets)
+            self._resolve_di_edges(src_id, node, index, collector, imported_targets)
+            self._resolve_inheritance_edges(src_id, node, index, collector, imported_targets)
+            self._resolve_association_edges(src_id, node, index, collector)
+            self._resolve_call_edges(src_id, node, index, collector, imported_targets)
+
+        return list(collector.pair_edges.values())
+
+    def _build_symbol_index(self, nodes: dict[str, CodeNode]) -> _SymbolIndex:
+        """Index module-ID suffixes, exported symbols, name stems, and receiver aliases per node."""
+        index = _SymbolIndex()
         sorted_nodes = sorted(
             nodes.items(),
             key=lambda item: 0 if item[1].relative_path.endswith("__init__.py") else 1,
@@ -186,8 +200,8 @@ class GraphBuilder:
             parts = node_id.split(".")
             for i in range(len(parts)):
                 suffix = ".".join(parts[i:])
-                suffix_to_id[suffix] = node_id
-            stem_to_id[node.name.lower()] = node_id
+                index.suffix_to_id[suffix] = node_id
+            index.stem_to_id[node.name.lower()] = node_id
 
             aliases: set[str] = {node.name, node.name.lower()}
             for cls_name in node.classes:
@@ -196,137 +210,167 @@ class GraphBuilder:
             for sym in node.exported_symbols:
                 if sym.startswith("_"):
                     continue
-                symbol_to_ids.setdefault(sym, []).append(node_id)
+                index.symbol_to_ids.setdefault(sym, []).append(node_id)
                 if "::" in sym:
                     short_sym = sym.split("::")[-1]
-                    symbol_to_ids.setdefault(short_sym, []).append(node_id)
+                    index.symbol_to_ids.setdefault(short_sym, []).append(node_id)
                     aliases.add(short_sym)
-            target_receiver_aliases[node_id] = aliases
+            index.target_receiver_aliases[node_id] = aliases
+        return index
 
-        pair_edges: dict[tuple[str, str, EdgeKind], DependencyEdge] = {}
-
-        def add_edge(src: str, dst: str, kind: EdgeKind, sym: str = "") -> None:
-            if not dst or src == dst or dst not in nodes:
-                return
-            if nodes[dst].relative_path.endswith("__init__.py") and src.startswith(dst + "."):
-                return
-            key = (src, dst, kind)
-            base_w = EDGE_BASE_WEIGHTS[kind]
-            if key not in pair_edges:
-                pair_edges[key] = DependencyEdge(
-                    source=src,
-                    target=dst,
-                    kind=kind,
-                    weight=base_w,
-                    symbols=[sym] if sym else [],
-                )
+    def _resolve_import_edges(
+        self,
+        src_id: str,
+        node: CodeNode,
+        index: _SymbolIndex,
+        collector: _EdgeCollector,
+        external_boundaries: dict[str, ExternalBoundary],
+    ) -> set[str]:
+        """Add IMPORTS edges; unresolved imports are matched against known external boundaries."""
+        imported_targets: set[str] = set()
+        for raw_imp in node.raw_imports:
+            target_id = self._resolve_import_string(src_id, node, raw_imp, index.suffix_to_id)
+            if target_id:
+                imported_targets.add(target_id)
+                collector.add(src_id, target_id, EdgeKind.IMPORTS, raw_imp)
             else:
-                pair_edges[key].weight += base_w * 0.35
-                if sym and sym not in pair_edges[key].symbols:
-                    pair_edges[key].symbols.append(sym)
+                self._match_external_boundary(src_id, raw_imp, external_boundaries)
+        return imported_targets
 
-        for src_id, node in nodes.items():
-            imported_targets: set[str] = set()
-            explicitly_imported_syms: set[str] = set(node.referenced_constants)
-
-            for raw_imp in node.raw_imports:
-                target_id = self._resolve_import_string(src_id, node, raw_imp, suffix_to_id)
-                if target_id:
+    def _resolve_constant_edges(
+        self,
+        src_id: str,
+        node: CodeNode,
+        index: _SymbolIndex,
+        collector: _EdgeCollector,
+        imported_targets: set[str],
+    ) -> None:
+        for const_sym in node.referenced_constants:
+            matched_targets = index.symbol_to_ids.get(const_sym, [])
+            for target_id in matched_targets:
+                if node.language == Language.RUBY or target_id in imported_targets:
                     imported_targets.add(target_id)
-                    add_edge(src_id, target_id, EdgeKind.IMPORTS, raw_imp)
+                    collector.add(src_id, target_id, EdgeKind.REFERENCES_CONSTANT, const_sym)
+            if not matched_targets and node.language == Language.RUBY:
+                snake_path = self._camel_to_snake_dotted(const_sym)
+                if snake_path in index.suffix_to_id:
+                    resolved_rb = index.suffix_to_id[snake_path]
+                    imported_targets.add(resolved_rb)
+                    collector.add(src_id, resolved_rb, EdgeKind.REFERENCES_CONSTANT, const_sym)
+
+    @staticmethod
+    def _resolve_di_edges(
+        src_id: str,
+        node: CodeNode,
+        index: _SymbolIndex,
+        collector: _EdgeCollector,
+        imported_targets: set[str],
+    ) -> None:
+        """Resolve Dependency Injection targets (`Depends(Foo)` / `@Inject(Foo)`) into CALLS edges."""
+        for di_sym in node.di_dependencies:
+            short_di = di_sym.split(".")[-1]
+            di_candidates = index.symbol_to_ids.get(short_di, [])
+            matched_di = [tid for tid in di_candidates if tid in imported_targets]
+            if not matched_di and len(di_candidates) == 1:
+                matched_di = di_candidates
+            for target_id in matched_di:
+                imported_targets.add(target_id)
+                collector.add(src_id, target_id, EdgeKind.CALLS, di_sym)
+
+    @staticmethod
+    def _resolve_inheritance_edges(
+        src_id: str,
+        node: CodeNode,
+        index: _SymbolIndex,
+        collector: _EdgeCollector,
+        imported_targets: set[str],
+    ) -> None:
+        for parent_sym in node.mixins_and_parents:
+            clean_parent = parent_sym.split(".")[-1].split("::")[-1]
+            for target_id in index.symbol_to_ids.get(clean_parent, []):
+                if node.language == Language.RUBY or target_id in imported_targets:
+                    collector.add(src_id, target_id, EdgeKind.INHERITS_OR_MIXIN, parent_sym)
+
+    @staticmethod
+    def _resolve_association_edges(
+        src_id: str, node: CodeNode, index: _SymbolIndex, collector: _EdgeCollector
+    ) -> None:
+        for assoc in node.associations:
+            singular = assoc[:-1] if assoc.endswith("s") else assoc
+            for candidate in (assoc.lower(), singular.lower()):
+                if candidate in index.stem_to_id:
+                    collector.add(src_id, index.stem_to_id[candidate], EdgeKind.ASSOCIATION, assoc)
+                    break
+
+    def _resolve_call_edges(
+        self,
+        src_id: str,
+        node: CodeNode,
+        index: _SymbolIndex,
+        collector: _EdgeCollector,
+        imported_targets: set[str],
+    ) -> None:
+        """Scoped Call Edge Disambiguation."""
+        explicitly_imported_syms: set[str] = set(node.referenced_constants)
+        for called in node.called_symbols:
+            short_call = called.split(".")[-1]
+            if not short_call or short_call.startswith("_"):
+                continue
+            all_sym_targets = index.symbol_to_ids.get(short_call, [])
+            if not all_sym_targets:
+                continue
+
+            if node.language == Language.RUBY and called[0].isupper():
+                for target_id in all_sym_targets:
+                    collector.add(src_id, target_id, EdgeKind.CALLS, called)
+                continue
+
+            candidate_targets = [tid for tid in all_sym_targets if tid in imported_targets]
+            if not candidate_targets:
+                continue
+
+            is_generic = short_call in GENERIC_METHOD_NAMES
+            if "." in called:
+                self._resolve_qualified_call(
+                    src_id, called, candidate_targets, is_generic, index, collector
+                )
+            # Unqualified bare call `foo()`
+            elif not is_generic:
+                if len(candidate_targets) == 1:
+                    collector.add(src_id, candidate_targets[0], EdgeKind.CALLS, called)
                 else:
-                    self._match_external_boundary(src_id, raw_imp, external_boundaries)
+                    for target_id in candidate_targets:
+                        if short_call in explicitly_imported_syms:
+                            collector.add(src_id, target_id, EdgeKind.CALLS, called)
+            elif short_call in explicitly_imported_syms and len(candidate_targets) == 1:
+                collector.add(src_id, candidate_targets[0], EdgeKind.CALLS, called)
 
-            for const_sym in node.referenced_constants:
-                matched_targets = symbol_to_ids.get(const_sym, [])
-                for target_id in matched_targets:
-                    if node.language == Language.RUBY or target_id in imported_targets:
-                        imported_targets.add(target_id)
-                        add_edge(src_id, target_id, EdgeKind.REFERENCES_CONSTANT, const_sym)
-                if not matched_targets and node.language == Language.RUBY:
-                    snake_path = self._camel_to_snake_dotted(const_sym)
-                    if snake_path in suffix_to_id:
-                        resolved_rb = suffix_to_id[snake_path]
-                        imported_targets.add(resolved_rb)
-                        add_edge(src_id, resolved_rb, EdgeKind.REFERENCES_CONSTANT, const_sym)
+    @staticmethod
+    def _resolve_qualified_call(
+        src_id: str,
+        called: str,
+        candidate_targets: list[str],
+        is_generic: bool,
+        index: _SymbolIndex,
+        collector: _EdgeCollector,
+    ) -> None:
+        """Resolve `recv.method()` by matching receiver tokens against target aliases."""
+        recv_part = called.rsplit(".", 1)[0]
+        recv_tokens = [
+            re.sub(r"\(.*\)$", "", tok).strip() for tok in recv_part.split(".") if tok.strip()
+        ]
+        recv_tokens = [t for t in recv_tokens if t and t not in SELF_RECEIVER_TOKENS]
 
-            # Resolve Dependency Injection targets (`Depends(Foo)` / `@Inject(Foo)`) into CALLS edges
-            for di_sym in node.di_dependencies:
-                short_di = di_sym.split(".")[-1]
-                di_candidates = symbol_to_ids.get(short_di, [])
-                matched_di = [tid for tid in di_candidates if tid in imported_targets]
-                if not matched_di and len(di_candidates) == 1:
-                    matched_di = di_candidates
-                for target_id in matched_di:
-                    imported_targets.add(target_id)
-                    add_edge(src_id, target_id, EdgeKind.CALLS, di_sym)
-
-            for parent_sym in node.mixins_and_parents:
-                clean_parent = parent_sym.split(".")[-1].split("::")[-1]
-                for target_id in symbol_to_ids.get(clean_parent, []):
-                    if node.language == Language.RUBY or target_id in imported_targets:
-                        add_edge(src_id, target_id, EdgeKind.INHERITS_OR_MIXIN, parent_sym)
-
-            for assoc in node.associations:
-                singular = assoc[:-1] if assoc.endswith("s") else assoc
-                for candidate in (assoc.lower(), singular.lower()):
-                    if candidate in stem_to_id:
-                        add_edge(src_id, stem_to_id[candidate], EdgeKind.ASSOCIATION, assoc)
-                        break
-
-            # Scoped Call Edge Disambiguation
-            for called in node.called_symbols:
-                short_call = called.split(".")[-1]
-                if not short_call or short_call.startswith("_"):
-                    continue
-                all_sym_targets = symbol_to_ids.get(short_call, [])
-                if not all_sym_targets:
-                    continue
-
-                if node.language == Language.RUBY and called[0].isupper():
-                    for target_id in all_sym_targets:
-                        add_edge(src_id, target_id, EdgeKind.CALLS, called)
-                    continue
-
-                candidate_targets = [tid for tid in all_sym_targets if tid in imported_targets]
-                if not candidate_targets:
-                    continue
-
-                is_generic = short_call in GENERIC_METHOD_NAMES
-                if "." in called:
-                    recv_part = called.rsplit(".", 1)[0]
-                    recv_tokens = [
-                        re.sub(r"\(.*\)$", "", tok).strip()
-                        for tok in recv_part.split(".")
-                        if tok.strip()
-                    ]
-                    recv_tokens = [t for t in recv_tokens if t and t not in SELF_RECEIVER_TOKENS]
-
-                    receiver_matched = [
-                        tid
-                        for tid in candidate_targets
-                        if any(
-                            tok in target_receiver_aliases.get(tid, set()) for tok in recv_tokens
-                        )
-                    ]
-                    if receiver_matched:
-                        for target_id in receiver_matched:
-                            add_edge(src_id, target_id, EdgeKind.CALLS, called)
-                    elif not is_generic and len(candidate_targets) == 1:
-                        add_edge(src_id, candidate_targets[0], EdgeKind.CALLS, called)
-                else:
-                    # Unqualified bare call `foo()`
-                    if not is_generic:
-                        if len(candidate_targets) == 1:
-                            add_edge(src_id, candidate_targets[0], EdgeKind.CALLS, called)
-                        else:
-                            for target_id in candidate_targets:
-                                if short_call in explicitly_imported_syms:
-                                    add_edge(src_id, target_id, EdgeKind.CALLS, called)
-                    elif short_call in explicitly_imported_syms and len(candidate_targets) == 1:
-                        add_edge(src_id, candidate_targets[0], EdgeKind.CALLS, called)
-
-        return list(pair_edges.values())
+        receiver_matched = [
+            tid
+            for tid in candidate_targets
+            if any(tok in index.target_receiver_aliases.get(tid, set()) for tok in recv_tokens)
+        ]
+        if receiver_matched:
+            for target_id in receiver_matched:
+                collector.add(src_id, target_id, EdgeKind.CALLS, called)
+        elif not is_generic and len(candidate_targets) == 1:
+            collector.add(src_id, candidate_targets[0], EdgeKind.CALLS, called)
 
     def _resolve_import_string(
         self,
@@ -377,7 +421,7 @@ class GraphBuilder:
             sym_tail = parts[-1]
             for nid, candidate_node in self._active_nodes_cache.items():
                 if sym_tail in candidate_node.exported_symbols and nid.endswith(
-                    tuple(f"{parent_dotted}.{candidate_node.name}" for _ in (1,))
+                    f"{parent_dotted}.{candidate_node.name}"
                 ):
                     return nid
             for nid, candidate_node in self._active_nodes_cache.items():

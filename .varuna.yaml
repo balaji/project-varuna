@@ -3,7 +3,7 @@ version: 1
 
 layers:
   - name: orchestration
-    namespaces: [cli]
+    namespaces: [cli, app]
   - name: delivery_and_diff
     namespaces: [diff, emitters]
   - name: graph_and_enrichment

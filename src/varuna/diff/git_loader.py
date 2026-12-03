@@ -8,8 +8,15 @@ import subprocess
 import tempfile
 from collections.abc import Generator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 
+from varuna.diff.diff_parse import (
+    parse_name_status_z,
+    parse_numstat_z,
+    split_unified_patch_by_file,
+)
+from varuna.diff.refs import WORKTREE_SENTINEL, RefEndpoints, parse_ref_endpoints
 from varuna.extractors.registry import DEFAULT_EXCLUDED_DIRS
 from varuna.models.diff_schema import (
     ChangesetMetadata,
@@ -42,7 +49,6 @@ RELEVANT_SNAPSHOT_FILENAMES: set[str] = {
     ".varuna.yml",
 }
 
-WORKTREE_SENTINEL = "WORKTREE"
 MAX_PATCH_EXCERPT_CHARS = 1800
 
 
@@ -68,6 +74,65 @@ def _run_git(
     return proc
 
 
+@dataclass(frozen=True)
+class _PrInfo:
+    number: int | None = None
+    title: str = ""
+    body: str = ""
+    url: str = ""
+
+
+def _apply_pr_metadata(
+    repo_root: Path,
+    pr: str,
+    *,
+    ref_spec: str | None,
+    base_ref: str | None,
+    head_ref: str | None,
+) -> tuple[_PrInfo, str | None, str | None]:
+    """Fetch PR metadata via `gh` and fill in base/head refs the caller did not give."""
+    pr_meta = _fetch_gh_pr_metadata(repo_root, pr)
+    if not pr_meta:
+        return _PrInfo(), base_ref, head_ref
+    raw_num = pr_meta.get("number")
+    info = _PrInfo(
+        number=raw_num if isinstance(raw_num, int) else None,
+        title=str(pr_meta.get("title") or ""),
+        body=str(pr_meta.get("body") or ""),
+        url=str(pr_meta.get("url") or ""),
+    )
+    if not ref_spec and not base_ref and pr_meta.get("baseRefName"):
+        base_ref = str(pr_meta["baseRefName"])
+    if not ref_spec and not head_ref and pr_meta.get("headRefName"):
+        candidate_head = str(pr_meta["headRefName"])
+        if _git_ref_exists(repo_root, candidate_head):
+            head_ref = candidate_head
+    return info, base_ref, head_ref
+
+
+def _validate_and_anchor_base(
+    repo_root: Path, endpoints: RefEndpoints, is_working_tree: bool
+) -> str:
+    """Check both refs exist and return the base to diff from (the merge-base when asked)."""
+    base, head = endpoints.base, endpoints.head
+    if base != "EMPTY" and not _git_ref_exists(repo_root, base):
+        # Unborn HEAD in a brand-new repo before its first commit
+        if base != "HEAD":
+            raise GitDiffError(f"Base git reference '{base}' could not be resolved.")
+        base = "EMPTY"
+
+    if not is_working_tree and not _git_ref_exists(repo_root, head):
+        raise GitDiffError(f"Head git reference '{head}' could not be resolved.")
+
+    if endpoints.three_dot and base != "EMPTY":
+        target_for_mb = "HEAD" if is_working_tree else head
+        if _git_ref_exists(repo_root, target_for_mb):
+            mb = _run_git(repo_root, ["merge-base", base, target_for_mb], check=False)
+            if mb.returncode == 0 and mb.stdout.strip():
+                base = mb.stdout.strip()
+    return base
+
+
 def resolve_changeset_refs(
     repo_root: Path,
     ref_spec: str | None = None,
@@ -84,75 +149,24 @@ def resolve_changeset_refs(
     if check_repo.returncode != 0:
         raise GitDiffError(f"Directory '{repo_root}' is not inside a Git repository.")
 
-    pr_number: int | None = None
-    pr_title = ""
-    pr_body = ""
-    pr_url = ""
-
+    pr_info = _PrInfo()
     if pr:
-        pr_meta = _fetch_gh_pr_metadata(repo_root, pr)
-        if pr_meta:
-            raw_num = pr_meta.get("number")
-            pr_number = raw_num if isinstance(raw_num, int) else None
-            pr_title = str(pr_meta.get("title") or "")
-            pr_body = str(pr_meta.get("body") or "")
-            pr_url = str(pr_meta.get("url") or "")
-            if not ref_spec and not base_ref and pr_meta.get("baseRefName"):
-                base_ref = str(pr_meta["baseRefName"])
-            if not ref_spec and not head_ref and pr_meta.get("headRefName"):
-                candidate_head = str(pr_meta["headRefName"])
-                if _git_ref_exists(repo_root, candidate_head):
-                    head_ref = candidate_head
-
-    resolved_base: str
-    resolved_head: str
-    use_three_dot = False
+        pr_info, base_ref, head_ref = _apply_pr_metadata(
+            repo_root, pr, ref_spec=ref_spec, base_ref=base_ref, head_ref=head_ref
+        )
 
     if commit:
-        resolved_head = commit
         parent_candidate = f"{commit}~1"
-        resolved_base = (
-            parent_candidate if _git_ref_exists(repo_root, parent_candidate) else "EMPTY"
+        endpoints = RefEndpoints(
+            base=parent_candidate if _git_ref_exists(repo_root, parent_candidate) else "EMPTY",
+            head=commit,
         )
-    elif ref_spec:
-        if "..." in ref_spec:
-            left, right = ref_spec.split("...", 1)
-            resolved_base = left.strip() or "HEAD"
-            resolved_head = right.strip() or "HEAD"
-            use_three_dot = True
-        elif ".." in ref_spec:
-            left, right = ref_spec.split("..", 1)
-            resolved_base = left.strip() or "HEAD"
-            resolved_head = right.strip() or "HEAD"
-        else:
-            # Single ref argument means compare <ref> against live working tree
-            resolved_base = ref_spec.strip()
-            resolved_head = WORKTREE_SENTINEL
     else:
-        resolved_base = base_ref or "HEAD"
-        resolved_head = head_ref or WORKTREE_SENTINEL
-        if resolved_base != "HEAD" and resolved_head != WORKTREE_SENTINEL and not head_ref:
-            use_three_dot = True
+        endpoints = parse_ref_endpoints(ref_spec, base_ref, head_ref)
 
+    resolved_head = endpoints.head
     is_working_tree = resolved_head == WORKTREE_SENTINEL
-
-    # Compute merge-base if three-dot range or comparing a branch like `main` against HEAD/WORKTREE
-    if resolved_base != "EMPTY" and not _git_ref_exists(repo_root, resolved_base):
-        # Handle unborn HEAD in brand-new git repo before first commit
-        if resolved_base == "HEAD":
-            resolved_base = "EMPTY"
-        else:
-            raise GitDiffError(f"Base git reference '{resolved_base}' could not be resolved.")
-
-    if not is_working_tree and not _git_ref_exists(repo_root, resolved_head):
-        raise GitDiffError(f"Head git reference '{resolved_head}' could not be resolved.")
-
-    if use_three_dot and resolved_base != "EMPTY":
-        target_for_mb = "HEAD" if is_working_tree else resolved_head
-        if _git_ref_exists(repo_root, target_for_mb):
-            mb = _run_git(repo_root, ["merge-base", resolved_base, target_for_mb], check=False)
-            if mb.returncode == 0 and mb.stdout.strip():
-                resolved_base = mb.stdout.strip()
+    resolved_base = _validate_and_anchor_base(repo_root, endpoints, is_working_tree)
 
     base_sha = _resolve_sha(repo_root, resolved_base) if resolved_base != "EMPTY" else "0000000"
     head_sha = WORKTREE_SENTINEL if is_working_tree else _resolve_sha(repo_root, resolved_head)
@@ -170,10 +184,10 @@ def resolve_changeset_refs(
         head_sha=head_sha[:12] if head_sha != WORKTREE_SENTINEL else WORKTREE_SENTINEL,
         is_working_tree=is_working_tree,
         commits=commits,
-        pr_number=pr_number,
-        pr_title=pr_title,
-        pr_body=pr_body,
-        pr_url=pr_url,
+        pr_number=pr_info.number,
+        pr_title=pr_info.title,
+        pr_body=pr_info.body,
+        pr_url=pr_info.url,
         files_changed=files_changed,
         total_lines_added=total_added,
         total_lines_removed=total_removed,
@@ -287,6 +301,7 @@ def _extract_blobs_batch(
 
     offset = 0
     total_len = len(stdout_bytes)
+    dest_resolved = dest_root.resolve()
     for _, rel_posix in entries:
         nl_idx = stdout_bytes.find(b"\n", offset)
         if nl_idx == -1:
@@ -306,7 +321,11 @@ def _extract_blobs_batch(
             else 0
         )
 
-        target_file = dest_root / Path(rel_posix)
+        target_file = (dest_root / Path(rel_posix)).resolve()
+        # Tree paths come from the (possibly untrusted) repo; never write outside dest_root.
+        if "\\" in rel_posix or not target_file.is_relative_to(dest_resolved):
+            logger.warning("Skipping snapshot entry with unsafe path: %r", rel_posix)
+            continue
         target_file.parent.mkdir(parents=True, exist_ok=True)
         target_file.write_bytes(blob_bytes)
 
@@ -411,49 +430,35 @@ def _collect_file_diffs(
     else:
         diff_args = [base_ref] if is_working_tree else [base_ref, head_ref]
 
-    ns_proc = _run_git(repo_root, ["diff", "--name-status", "-M", *diff_args], check=False)
-    for line in ns_proc.stdout.splitlines():
-        if not line.strip():
-            continue
-        parts = line.split("\t")
-        code = parts[0].strip()
-        if code.startswith("R") and len(parts) >= 3:
-            old_p = parts[1].replace("\\", "/")
-            new_p = parts[2].replace("\\", "/")
-            records_by_path[new_p] = FileDiffRecord(
-                path=new_p,
-                old_path=old_p,
-                status=ChangeStatus.MODIFIED,
-            )
-        elif len(parts) >= 2:
-            p = parts[1].replace("\\", "/")
-            status = (
-                ChangeStatus.ADDED
-                if code.startswith("A")
-                else ChangeStatus.REMOVED
-                if code.startswith("D")
-                else ChangeStatus.MODIFIED
-            )
-            records_by_path[p] = FileDiffRecord(path=p, status=status)
+    ns_proc = _run_git(repo_root, ["diff", "--name-status", "-z", "-M", *diff_args], check=False)
+    for entry in parse_name_status_z(ns_proc.stdout):
+        records_by_path[entry.path] = FileDiffRecord(
+            path=entry.path, old_path=entry.old_path, status=entry.status
+        )
 
-    num_proc = _run_git(repo_root, ["diff", "--numstat", "-M", *diff_args], check=False)
-    for line in num_proc.stdout.splitlines():
-        parts = line.split("\t")
-        if len(parts) < 3:
-            continue
-        added = int(parts[0]) if parts[0].isdigit() else 0
-        removed = int(parts[1]) if parts[1].isdigit() else 0
-        raw_path = parts[-1].replace("\\", "/")
-        # Handle rename syntax like src/{old.py => new.py} if present
-        if "=>" in raw_path:
-            raw_path = _normalize_numstat_rename_path(raw_path)
-        if raw_path in records_by_path:
-            records_by_path[raw_path].lines_added = added
-            records_by_path[raw_path].lines_removed = removed
+    num_proc = _run_git(repo_root, ["diff", "--numstat", "-z", "-M", *diff_args], check=False)
+    for path, (added, removed) in parse_numstat_z(num_proc.stdout).items():
+        if path in records_by_path:
+            records_by_path[path].lines_added = added
+            records_by_path[path].lines_removed = removed
 
-    # Capture compact unified patch excerpts per file
-    patch_proc = _run_git(repo_root, ["diff", "-U2", "-M", *diff_args], check=False)
-    for file_path, excerpt in _split_unified_patch_by_file(patch_proc.stdout).items():
+    # Capture compact unified patch excerpts per file. quotePath=off keeps non-ASCII names
+    # verbatim in headers; anything still quoted is decoded by the parser.
+    patch_proc = _run_git(
+        repo_root,
+        [
+            "-c",
+            "core.quotePath=off",
+            "diff",
+            "--no-color",
+            "--no-ext-diff",
+            "-U2",
+            "-M",
+            *diff_args,
+        ],
+        check=False,
+    )
+    for file_path, excerpt in split_unified_patch_by_file(patch_proc.stdout).items():
         if file_path in records_by_path:
             records_by_path[file_path].patch_excerpt = excerpt[:MAX_PATCH_EXCERPT_CHARS]
 
@@ -461,11 +466,10 @@ def _collect_file_diffs(
     if is_working_tree:
         untracked_proc = _run_git(
             repo_root,
-            ["ls-files", "--others", "--exclude-standard"],
+            ["ls-files", "-z", "--others", "--exclude-standard"],
             check=False,
         )
-        for raw_u in untracked_proc.stdout.splitlines():
-            u_posix = raw_u.strip().replace("\\", "/")
+        for u_posix in untracked_proc.stdout.split("\0"):
             if not u_posix or u_posix in records_by_path or _is_generated_doc_or_artifact(u_posix):
                 continue
             full_path = repo_root / Path(u_posix)
@@ -474,7 +478,7 @@ def _collect_file_diffs(
                     text = full_path.read_text(encoding="utf-8", errors="replace")
                     loc = len(text.splitlines())
                     preview = "\n".join(f"+{ln}" for ln in text.splitlines()[:35])
-                except Exception:
+                except OSError:
                     loc = 0
                     preview = ""
                 records_by_path[u_posix] = FileDiffRecord(
@@ -488,31 +492,3 @@ def _collect_file_diffs(
     return [
         records_by_path[k] for k in sorted(records_by_path) if not _is_generated_doc_or_artifact(k)
     ]
-
-
-def _normalize_numstat_rename_path(raw_path: str) -> str:
-    if "{" in raw_path and "}" in raw_path:
-        prefix, rest = raw_path.split("{", 1)
-        mid, suffix = rest.split("}", 1)
-        _, right = mid.split("=>", 1)
-        return f"{prefix}{right.strip()}{suffix}".replace("//", "/")
-    _, right = raw_path.split("=>", 1)
-    return right.strip()
-
-
-def _split_unified_patch_by_file(patch_text: str) -> dict[str, str]:
-    excerpts: dict[str, list[str]] = {}
-    current_file: str | None = None
-    for line in patch_text.splitlines():
-        if line.startswith("diff --git "):
-            current_file = None
-        elif line.startswith("+++ b/"):
-            current_file = line[6:].strip()
-            excerpts.setdefault(current_file, [])
-        elif (
-            current_file is not None
-            and (line.startswith("@@") or line.startswith("+") or line.startswith("-"))
-            and not line.startswith("--- ")
-        ):
-            excerpts[current_file].append(line)
-    return {k: "\n".join(v) for k, v in excerpts.items()}
